@@ -1,0 +1,14 @@
+{
+  "regenerated_deleted": [
+    "dist",
+    "engine/.pytest_cache",
+    "engine/ohmyproduct/__pycache__",
+    "engine/tests/__pycache__"
+  ],
+  "regenerated_blocked": [],
+  "nul_status": "deleted-extended-literal",
+  "nul_info": {
+    "Length": 111,
+    "FullName": "C:\\Users\\xueyihan\\Desktop\\oh-my-product\\nul"
+  }
+}

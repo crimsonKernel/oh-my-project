@@ -1,0 +1,13 @@
+{
+  "name": "worker-3",
+  "index": 3,
+  "role": "executor",
+  "worker_cli": "codex",
+  "assigned_tasks": [
+    "3"
+  ],
+  "working_dir": "C:\\Users\\xueyihan\\Desktop\\oh-my-product",
+  "team_state_root": "C:\\Users\\xueyihan\\Desktop\\oh-my-product\\.omx\\state",
+  "pid": 83188,
+  "pane_id": "%11"
+}

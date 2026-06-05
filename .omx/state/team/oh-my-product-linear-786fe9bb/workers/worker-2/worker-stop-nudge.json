@@ -1,0 +1,10 @@
+{
+  "last_notified_at_ms": 1780544500012,
+  "last_notified_at": "2026-06-04T03:41:40.012Z",
+  "team": "oh-my-product-linear-786fe9bb",
+  "worker": "worker-2",
+  "source_type": "worker_stop",
+  "delivery": "deferred",
+  "reason": "scroll_active",
+  "pane_current_command": null
+}

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm root:*)",
+      "Skill(ralplan)",
+      "Bash(dir:*)"
+    ]
+  }
+}

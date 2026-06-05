@@ -1,0 +1,86 @@
+{
+  "active": false,
+  "current_phase": "complete",
+  "started_at": "2026-06-02T10:49:11Z",
+  "task_description": "帮我梳理项目当前哪些功能不达标，并形成验收标准和修复优先级",
+  "interview_id": "features-not-up-to-standard-20260602T104911Z",
+  "profile": "standard",
+  "type": "brownfield",
+  "initial_idea": "项目目前实现的很多功能不达标；梳理哪些功能不达标，并形成验收标准和修复优先级",
+  "rounds": [
+    {
+      "round": 1,
+      "question": "如果第一轮只能判断一个“最不达标”的方向，你最想先压测哪一个产品承诺？",
+      "answer": "1+3优先其次4，2",
+      "interpretation": "优先评估核心闭环是否成立与 Desire/Pain/Feedback 智能判断质量；工程可靠性次之；UI/体验最后。"
+    },
+    {
+      "round": 2,
+      "question": "请给我一个最典型的“不达标输出”例子",
+      "answer": "跑完后无pain也无memory。我觉得整个功能实现你都要检查审查一下，确保开发的足够深",
+      "interpretation": "核心失败信号是完整运行后没有 Pain、没有 Memory；后续范围应覆盖核心功能深度审查。"
+    },
+    {
+      "round": 3,
+      "question": "第一轮深度审查/后续修复时，哪些改动我可以默认视为允许？",
+      "answer": "你可以直接重构，但是有这个打算的话需要先和我商量方案等我审查。Desire=愿景；Pain=当前情况；Feedback=如何实现愿景；三个 agent 需要互相连结。",
+      "interpretation": "允许审查和局部修复；核心重构需方案审查。"
+    },
+    {
+      "round": 4,
+      "question": "三 agent 关系目标选择哪种？",
+      "answer": "3",
+      "interpretation": "混合方案：保留分工但共享 ProductState/LoopState。"
+    },
+    {
+      "round": 5,
+      "question": "第一阶段做到什么程度算核心功能达标？",
+      "answer": "每一个步骤都需要稳定产出，开发者可以打开对应界面查看详情。主界面应该是待选择的策略，点击详情后可选择生成/编译为交给 coding agent 的提示词。打开项目时像 IDE 一样选择项目/工作区/任务。",
+      "interpretation": "第一阶段验收线是每步稳定产出+详情页+策略主界面+任务编译+工作区选择。"
+    }
+  ],
+  "current_ambiguity": 0.14,
+  "threshold": 0.2,
+  "max_rounds": 12,
+  "challenge_modes_used": [
+    "contrarian"
+  ],
+  "codebase_context": {
+    "product": "Tauri + React + Python engine product self-improvement system",
+    "core_loop": "Observe -> Analyze -> Compile -> Execute/Review -> Verify -> Remember",
+    "agents": [
+      "Desire",
+      "Pain",
+      "Feedback"
+    ],
+    "touchpoints": [
+      "ui/src/App.tsx",
+      "ui/src/components/*",
+      "engine/ohmyproduct/reason/prompts/desire.md",
+      "engine/ohmyproduct/reason/prompts/pain.md",
+      "engine/ohmyproduct/reason/prompts/feedback.md",
+      "engine/ohmyproduct/reason/agents.py",
+      "engine/ohmyproduct/reason/arbiter.py",
+      "engine/ohmyproduct/memory/store.py",
+      "engine/ohmyproduct/compile/compiler.py",
+      "engine/ohmyproduct/verify/runner.py",
+      "ui/src/ipc.ts",
+      "src-tauri/src/lib.rs"
+    ],
+    "evidence_summary": "Current implementation has sequential agents but strong prompt-level isolation; Feedback is history-only, while roadmap and user intent call for a tighter vision/current-state/path-to-vision loop."
+  },
+  "current_stage": "feasibility",
+  "current_focus": "testable acceptance criteria",
+  "context_snapshot_path": ".omx/context/features-not-up-to-standard-20260602T104911Z.md",
+  "readiness_gates": {
+    "non_goals": "第一阶段不以 UI 视觉重设计为主；不做未审查的核心架构/数据模型/agent 协作方式大改；不换技术栈/加依赖。",
+    "decision_boundaries": "可深度审查并提出优先级；核心重构需先提交方案让用户审查；混合 ProductState/LoopState 是目标方向。",
+    "pressure_pass": "complete"
+  },
+  "run_outcome": "finish",
+  "completed_at": "2026-06-02T11:15:19Z",
+  "lifecycle_outcome": "finished",
+  "interview_path": ".omx/interviews/features-not-up-to-standard-20260602T111519Z.md",
+  "spec_path": ".omx/specs/deep-interview-features-not-up-to-standard.md",
+  "handoff_recommendation": "$ralplan .omx/specs/deep-interview-features-not-up-to-standard.md"
+}

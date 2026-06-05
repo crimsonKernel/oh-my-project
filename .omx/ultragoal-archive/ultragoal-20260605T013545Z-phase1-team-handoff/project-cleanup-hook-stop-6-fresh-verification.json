@@ -1,0 +1,42 @@
+{
+  "purpose": "fresh verification before stopping after stale OMX autopilot hook",
+  "code_review": {
+    "recommendation": "APPROVE",
+    "source": "prior native re-review agents 019e8c82-25ae-7c31-b685-2af47c16b453 and 019e8c82-805d-79a0-9964-cb105ef18959",
+    "architectural_status": "CLEAR"
+  },
+  "regenerated_blocked": [],
+  "regenerated_deleted": [
+    "dist",
+    "engine/.pytest_cache",
+    "engine/ohmyproduct/__pycache__",
+    "engine/tests/__pycache__"
+  ],
+  "sidecars": [
+    {
+      "Name": "ohmyproduct-engine-x86_64-pc-windows-msvc.exe",
+      "Length": 332288
+    },
+    {
+      "Name": "ohmyproduct-engine-x86_64-pc-windows-msvc.pdb",
+      "Length": 1765376
+    },
+    {
+      "Name": "ohmyproduct-engine.exe",
+      "Length": 81667009
+    }
+  ],
+  "verified_at": "2026-06-03T08:14:29.7204915Z",
+  "remaining_generated_candidates": [],
+  "hook_run_id": "stop:6:C:\\Users\\xueyihan\\.codex\\hooks.json",
+  "ultraqa": {
+    "skipped": true,
+    "reason": "hygiene-only cleanup; no runtime/source behavior changed; fresh build/type/test evidence gathered",
+    "clean": true
+  },
+  "verification": [
+    "npm run ui:build PASS",
+    "npx tsc -p ui/tsconfig.json --noEmit PASS",
+    "python -m pytest engine/tests PASS: 34 passed, 5 skipped, 77 warnings"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "team_name": "p0-oh-my-product-1-in-39e9e2b9",
+  "generated_at": "2026-06-04T05:07:08.690Z",
+  "lore_commit_protocol_required": true,
+  "runtime_commits_are_scaffolding": true,
+  "vocabulary": {
+    "operational_commit_kinds": [
+      {
+        "value": "auto_checkpoint",
+        "label": "auto-checkpoint",
+        "description": "A worker-local checkpoint commit created by the team runtime to preserve dirty worktree changes."
+      },
+      {
+        "value": "integration_merge",
+        "label": "integration merge",
+        "description": "A leader-side runtime merge commit that integrates a worker branch or checkpoint into the team branch."
+      },
+      {
+        "value": "integration_cherry_pick",
+        "label": "integration cherry-pick",
+        "description": "A leader-side runtime cherry-pick used when the normal worker merge path cannot be used cleanly."
+      },
+      {
+        "value": "cross_rebase",
+        "label": "cross-rebase",
+        "description": "A runtime rebase operation that moves worker work across the current leader branch baseline."
+      },
+      {
+        "value": "worker_clean_rebase",
+        "label": "worker clean rebase",
+        "description": "A runtime rebase that refreshes a clean worker branch onto the current leader branch baseline."
+      },
+      {
+        "value": "leader_integration_attempt",
+        "label": "leader integration attempt",
+        "description": "A leader-side integration attempt recorded for auditability even when it does not create a final semantic commit."
+      },
+      {
+        "value": "shutdown_checkpoint",
+        "label": "shutdown checkpoint",
+        "description": "A shutdown-time checkpoint commit that preserves remaining worker worktree changes before cleanup."
+      },
+      {
+        "value": "shutdown_merge",
+        "label": "shutdown merge",
+        "description": "A shutdown-time runtime merge that preserves worker changes on the leader branch before teardown."
+      }
+    ],
+    "operational_commit_statuses": [
+      {
+        "value": "applied",
+        "label": "applied",
+        "description": "The runtime operation changed repository history or preserved worker changes as intended."
+      },
+      {
+        "value": "noop",
+        "label": "no-op",
+        "description": "The runtime operation was unnecessary because there was no relevant change to preserve or integrate."
+      },
+      {
+        "value": "conflict",
+        "label": "conflict",
+        "description": "The runtime operation encountered conflicts that require human or leader-side reconciliation."
+      },
+      {
+        "value": "skipped",
+        "label": "skipped",
+        "description": "The runtime intentionally skipped the operation because prerequisites or safety checks were not met."
+      }
+    ]
+  },
+  "task_summary": [
+    {
+      "id": "1",
+      "subject": "P0 lane 1: ingestion/evidence refs",
+      "owner": "worker-1",
+      "status": "completed",
+      "description": "Own ingestion/evidence refs. Verify scanner/persistence creates OmpPainEvidence rows with real source_path/source_type/snippet/metadata, no placeholder/mock-first evidence. Touchpoints: engine/ohmyproduct/ingest/*, engine/ohmyproduct/ipc.py, engine/ohmyproduct/db/models.py. Produce code/tests and report exact evidence paths.",
+      "result_excerpt": "Leader-integrated completion for ingestion/evidence refs after worker-1 pane hit external model quota 403. Implemented traceable evidence helpers in engine/ohmyproduct/ipc.py: repo refs resolve to real files under project root, include sou…"
+    },
+    {
+      "id": "2",
+      "subject": "P0 lane 2: run loop/strategy selection",
+      "owner": "worker-2",
+      "status": "completed",
+      "description": "Own run loop and strategy selection. Ensure opening a real project can run/background-run loop, status is actionable, strategy selection is derived from persisted pain/evidence and never empty placeholder. Touchpoints: _loop_run/_loop_run_worker/_ensure_strategy_from_pain, reason/*, UI run restore.",
+      "result_excerpt": "Verification lane completed with real project evidence.\nSubagent spawn evidence: 2 probes attempted (run-loop/strategy evidence, test-coverage probe); both failed due external model quota 403s, so findings were integrated via direct local …"
+    },
+    {
+      "id": "3",
+      "subject": "P0 lane 3: task compiler/owner feedback",
+      "owner": "worker-3",
+      "status": "completed",
+      "description": "Own task compiler and owner feedback. Ensure recommendation inbox exposes biggest project problem + directly usable prompt tied to selected strategy/pain/evidence, and owner feedback can be persisted/used. Touchpoints: _compile_strategy_or_task, StrategyCompilerPage, TaskView, ipc types.",
+      "result_excerpt": "Completed Task 3 by adding docs/p0-real-usable-loop-review-2026-06-04.md with evidence-backed review notes for strategy-selection safety, fallback compile-ready semantics, compile-path split-brain, verification-plan/schema drift, FinalPain…"
+    },
+    {
+      "id": "4",
+      "subject": "P0 lane 4: verification runner/memory writeback",
+      "owner": "worker-4",
+      "status": "completed",
+      "description": "Own verification runner and memory writeback. Ensure verification results are persisted as OmpVerification/OmpMemoryEvent with traceable inputs/outputs and no fake success. Touchpoints: verification IPC, loop detail, memory event writes, diagnostics UI if needed.",
+      "result_excerpt": "Leader-integrated completion for verification runner/memory writeback after worker-4 pane hit external model quota 403. verify.run now flushes OmpVerification id before memory writeback and stores verification_id, signals, and verification…"
+    },
+    {
+      "id": "5",
+      "subject": "P0 lane 5: tests/regression/build verification",
+      "owner": "worker-5",
+      "status": "completed",
+      "description": "Own tests/regression/build verification. Add/update regression tests covering no-placeholder real evidence loop, project latest loop persistence, strategy/task prompt traceability, memory writeback. Run engine tests, UI typecheck/build, Tauri smoke feasibility check and report commands/output.",
+      "result_excerpt": "Leader-integrated completion for tests/regression/build verification after worker-5 pane hit external model quota 403. Added/updated engine regression assertions for no-placeholder evidence blocking, traceable sourcePath/snippet in strateg…"
+    }
+  ],
+  "operational_entries": [],
+  "recommended_next_steps": [
+    "Inspect the current branch diff/log and identify which runtime-originated commits should be squashed or rewritten.",
+    "Derive semantic commit boundaries from completed task subjects, code diffs, and shutdown reports rather than from omx(team) operational commit subjects.",
+    "Create final commit messages in Lore format with intent-first subjects and only the trailers that add decision context."
+  ],
+  "leader_finalization_prompt": "Team \"p0-oh-my-product-1-in-39e9e2b9\" is ready for commit finalization. Treat runtime-originated commits (auto-checkpoints, merge/cherry-picks, cross-rebases, worker clean rebase scaffolds, leader integration signals, shutdown checkpoints) as temporary scaffolding rather than final history. Do not reuse operational commit subjects verbatim. Completed task subjects: P0 lane 1: ingestion/evidence refs | P0 lane 2: run loop/strategy selection | P0 lane 3: task compiler/owner feedback | P0 lane 4: verification runner/memory writeback | P0 lane 5: tests/regression/build verification. Rewrite or squash the operational history into clean Lore-format final commit(s) with intent-first subjects and relevant trailers. Use task subjects/results and shutdown diff reports to choose semantic commit boundaries and rationale."
+}

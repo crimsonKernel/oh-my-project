@@ -1,0 +1,453 @@
+{
+  "records": [
+    {
+      "request_id": "51ac707c-826a-4215-b01b-9d195ca2621e",
+      "target": "worker-1",
+      "status": "notified",
+      "created_at": "2026-06-04T03:13:13.157Z",
+      "notified_at": "2026-06-04T03:13:16.737Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:tmux_send_keys_sent",
+      "metadata": {
+        "kind": "inbox",
+        "team_name": "oh-my-product-linear-786fe9bb",
+        "worker_index": 1,
+        "pane_id": "%9",
+        "trigger_message": "Read .omx/state/team/oh-my-product-linear-786fe9bb/workers/worker-1/inbox.md, start work now, report concrete progress, then continue assigned work or next feasible task.",
+        "intent": "followup-relaunch",
+        "inbox_correlation_key": "startup:worker-1",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "32c0b576-58e6-422b-87c8-0eee5009ee74",
+      "target": "worker-3",
+      "status": "notified",
+      "created_at": "2026-06-04T03:13:15.076Z",
+      "notified_at": "2026-06-04T03:13:18.526Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:tmux_send_keys_sent",
+      "metadata": {
+        "kind": "inbox",
+        "team_name": "oh-my-product-linear-786fe9bb",
+        "worker_index": 3,
+        "pane_id": "%11",
+        "trigger_message": "Read .omx/state/team/oh-my-product-linear-786fe9bb/workers/worker-3/inbox.md, start work now, report concrete progress, then continue assigned work or next feasible task.",
+        "intent": "followup-relaunch",
+        "inbox_correlation_key": "startup:worker-3",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "2552a5e3-aa82-432e-8f7c-1f4dc5eb307b",
+      "target": "worker-2",
+      "status": "notified",
+      "created_at": "2026-06-04T03:13:17.515Z",
+      "notified_at": "2026-06-04T03:13:20.936Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:tmux_send_keys_sent",
+      "metadata": {
+        "kind": "inbox",
+        "team_name": "oh-my-product-linear-786fe9bb",
+        "worker_index": 2,
+        "pane_id": "%10",
+        "trigger_message": "Read .omx/state/team/oh-my-product-linear-786fe9bb/workers/worker-2/inbox.md, start work now, report concrete progress, then continue assigned work or next feasible task.",
+        "intent": "followup-relaunch",
+        "inbox_correlation_key": "startup:worker-2",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "5289fd4e-0dbf-4551-9d6e-4c7152687040",
+      "target": "leader-fixed",
+      "status": "notified",
+      "created_at": "2026-06-04T03:22:48.356Z",
+      "notified_at": "2026-06-04T03:22:51.093Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:leader_mailbox_notified",
+      "metadata": {
+        "kind": "mailbox",
+        "team_name": "oh-my-product-linear-786fe9bb",
+        "pane_id": "%8",
+        "trigger_message": "Read C:/Users/xueyihan/Desktop/oh-my-product/.omx/state/team/oh-my-product-linear-786fe9bb/mailbox/leader-fixed.json; new msg from worker-1. Review it; decide next step.",
+        "intent": "pending-mailbox-review",
+        "message_id": "adaa092b-ee34-4d7f-b8fa-6f871aff41d1",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "309dccef-b8ed-4f01-b8c7-3989a46bda2f",
+      "target": "leader-fixed",
+      "status": "notified",
+      "created_at": "2026-06-04T03:22:54.099Z",
+      "notified_at": "2026-06-04T03:22:56.650Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:leader_mailbox_notified",
+      "metadata": {
+        "kind": "mailbox",
+        "team_name": "oh-my-product-linear-786fe9bb",
+        "pane_id": "%8",
+        "trigger_message": "Read C:/Users/xueyihan/Desktop/oh-my-product/.omx/state/team/oh-my-product-linear-786fe9bb/mailbox/leader-fixed.json; new msg from worker-2. Review it; decide next step.",
+        "intent": "pending-mailbox-review",
+        "message_id": "852e0464-8b5e-4eae-8128-472c72041c97",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "74df8d1e-8c15-476b-a065-e7c85a578fcc",
+      "target": "leader-fixed",
+      "status": "notified",
+      "created_at": "2026-06-04T03:31:27.179Z",
+      "notified_at": "2026-06-04T03:31:29.577Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:leader_mailbox_notified",
+      "metadata": {
+        "kind": "mailbox",
+        "team_name": "oh-my-product-linear-786fe9bb",
+        "pane_id": "%8",
+        "trigger_message": "Read C:/Users/xueyihan/Desktop/oh-my-product/.omx/state/team/oh-my-product-linear-786fe9bb/mailbox/leader-fixed.json; new msg from worker-1. Review it; decide next step.",
+        "intent": "pending-mailbox-review",
+        "message_id": "5e7eb8d7-a545-43b1-9867-fa45c6973e66",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "5147a5a8-1da1-4320-b78b-f2d1fd5ed082",
+      "target": "leader-fixed",
+      "status": "notified",
+      "created_at": "2026-06-04T03:34:13.022Z",
+      "notified_at": "2026-06-04T03:34:15.612Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:leader_mailbox_notified",
+      "metadata": {
+        "kind": "mailbox",
+        "team_name": "oh-my-product-linear-786fe9bb",
+        "pane_id": "%8",
+        "trigger_message": "Read C:/Users/xueyihan/Desktop/oh-my-product/.omx/state/team/oh-my-product-linear-786fe9bb/mailbox/leader-fixed.json; new msg from worker-1. Review it; decide next step.",
+        "intent": "pending-mailbox-review",
+        "message_id": "1eb36830-1df2-40ed-a9ec-143d0b36eefa",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "460ebcb2-d548-48dc-b90a-8ec8d7499e2d",
+      "target": "leader-fixed",
+      "status": "notified",
+      "created_at": "2026-06-04T03:34:41.207Z",
+      "notified_at": "2026-06-04T03:34:43.798Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:leader_mailbox_notified",
+      "metadata": {
+        "kind": "mailbox",
+        "team_name": "oh-my-product-linear-786fe9bb",
+        "pane_id": "%8",
+        "trigger_message": "Read C:/Users/xueyihan/Desktop/oh-my-product/.omx/state/team/oh-my-product-linear-786fe9bb/mailbox/leader-fixed.json; new msg from worker-2. Review it; decide next step.",
+        "intent": "pending-mailbox-review",
+        "message_id": "4d25a823-6db9-4ac2-93fb-6906c1e666ef",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "89d472ce-4f5b-4f79-b83f-611e708b25a8",
+      "target": "leader-fixed",
+      "status": "notified",
+      "created_at": "2026-06-04T03:36:27.000Z",
+      "notified_at": "2026-06-04T03:36:29.406Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:leader_mailbox_notified",
+      "metadata": {
+        "kind": "mailbox",
+        "team_name": "oh-my-product-linear-786fe9bb",
+        "pane_id": "%8",
+        "trigger_message": "Read C:/Users/xueyihan/Desktop/oh-my-product/.omx/state/team/oh-my-product-linear-786fe9bb/mailbox/leader-fixed.json; new msg from worker-1. Review it; decide next step.",
+        "intent": "pending-mailbox-review",
+        "message_id": "3ef2eefe-5d60-4883-8d87-ad46102bbff7",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "29696f8c-d398-4b90-97cb-5c3b8d24b625",
+      "target": "worker-1",
+      "status": "notified",
+      "created_at": "2026-06-04T04:22:37.592Z",
+      "notified_at": "2026-06-04T04:22:41.172Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:tmux_send_keys_sent",
+      "metadata": {
+        "kind": "inbox",
+        "team_name": "p0-oh-my-product-1-in-39e9e2b9",
+        "worker_index": 1,
+        "pane_id": "%14",
+        "trigger_message": "Read .omx/state/team/p0-oh-my-product-1-in-39e9e2b9/workers/worker-1/inbox.md, start work now, report concrete progress, then continue assigned work or next feasible task.",
+        "intent": "followup-relaunch",
+        "inbox_correlation_key": "startup:worker-1",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "d822c145-905d-4e43-837b-00a3b3034946",
+      "target": "worker-5",
+      "status": "notified",
+      "created_at": "2026-06-04T04:22:37.639Z",
+      "notified_at": "2026-06-04T04:22:41.535Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:tmux_send_keys_sent",
+      "metadata": {
+        "kind": "inbox",
+        "team_name": "p0-oh-my-product-1-in-39e9e2b9",
+        "worker_index": 5,
+        "pane_id": "%14",
+        "trigger_message": "Read .omx/state/team/p0-oh-my-product-1-in-39e9e2b9/workers/worker-5/inbox.md, start work now, report concrete progress, then continue assigned work or next feasible task.",
+        "intent": "followup-relaunch",
+        "inbox_correlation_key": "startup:worker-5",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "8a007828-4481-4952-970a-849864858348",
+      "target": "worker-4",
+      "status": "notified",
+      "created_at": "2026-06-04T04:22:37.735Z",
+      "notified_at": "2026-06-04T04:22:41.436Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:tmux_send_keys_sent",
+      "metadata": {
+        "kind": "inbox",
+        "team_name": "p0-oh-my-product-1-in-39e9e2b9",
+        "worker_index": 4,
+        "pane_id": "%14",
+        "trigger_message": "Read .omx/state/team/p0-oh-my-product-1-in-39e9e2b9/workers/worker-4/inbox.md, start work now, report concrete progress, then continue assigned work or next feasible task.",
+        "intent": "followup-relaunch",
+        "inbox_correlation_key": "startup:worker-4",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "1bc5b8e2-b2da-433c-9d31-9bba6d9fe296",
+      "target": "worker-3",
+      "status": "notified",
+      "created_at": "2026-06-04T04:22:38.721Z",
+      "notified_at": "2026-06-04T04:22:42.064Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:tmux_send_keys_sent",
+      "metadata": {
+        "kind": "inbox",
+        "team_name": "p0-oh-my-product-1-in-39e9e2b9",
+        "worker_index": 3,
+        "pane_id": "%16",
+        "trigger_message": "Read .omx/state/team/p0-oh-my-product-1-in-39e9e2b9/workers/worker-3/inbox.md, start work now, report concrete progress, then continue assigned work or next feasible task.",
+        "intent": "followup-relaunch",
+        "inbox_correlation_key": "startup:worker-3",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "5132d034-9a60-4ec8-837a-521ff7a945bc",
+      "target": "worker-2",
+      "status": "notified",
+      "created_at": "2026-06-04T04:22:38.835Z",
+      "notified_at": "2026-06-04T04:22:42.304Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:tmux_send_keys_sent",
+      "metadata": {
+        "kind": "inbox",
+        "team_name": "p0-oh-my-product-1-in-39e9e2b9",
+        "worker_index": 2,
+        "pane_id": "%15",
+        "trigger_message": "Read .omx/state/team/p0-oh-my-product-1-in-39e9e2b9/workers/worker-2/inbox.md, start work now, report concrete progress, then continue assigned work or next feasible task.",
+        "intent": "followup-relaunch",
+        "inbox_correlation_key": "startup:worker-2",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "222e56e2-a33b-43f8-9bdc-aaca6b050d8f",
+      "target": "leader-fixed",
+      "status": "notified",
+      "created_at": "2026-06-04T04:23:45.942Z",
+      "notified_at": "2026-06-04T04:23:48.523Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:leader_mailbox_notified",
+      "metadata": {
+        "kind": "mailbox",
+        "team_name": "p0-oh-my-product-1-in-39e9e2b9",
+        "pane_id": "%13",
+        "trigger_message": "Read C:/Users/xueyihan/Desktop/oh-my-product/.omx/state/team/p0-oh-my-product-1-in-39e9e2b9/mailbox/leader-fixed.json; new msg from worker-3. Review it; decide next step.",
+        "intent": "pending-mailbox-review",
+        "message_id": "36deca49-b678-4bb9-bc8b-f60bae15ea52",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "c3088957-3bd2-49a5-b3e8-18aa6bd2eab2",
+      "target": "leader-fixed",
+      "status": "notified",
+      "created_at": "2026-06-04T04:23:58.597Z",
+      "notified_at": "2026-06-04T04:24:01.058Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:leader_mailbox_notified",
+      "metadata": {
+        "kind": "mailbox",
+        "team_name": "p0-oh-my-product-1-in-39e9e2b9",
+        "pane_id": "%13",
+        "trigger_message": "Read C:/Users/xueyihan/Desktop/oh-my-product/.omx/state/team/p0-oh-my-product-1-in-39e9e2b9/mailbox/leader-fixed.json; new msg from worker-2. Review it; decide next step.",
+        "intent": "pending-mailbox-review",
+        "message_id": "7d1d961f-7dab-4a6c-9d9d-ad81b5bbce02",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "02b6a707-f00a-4c71-8e7e-7404f064de35",
+      "target": "leader-fixed",
+      "status": "notified",
+      "created_at": "2026-06-04T04:24:29.152Z",
+      "notified_at": "2026-06-04T04:24:31.680Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:leader_mailbox_notified",
+      "metadata": {
+        "kind": "mailbox",
+        "team_name": "p0-oh-my-product-1-in-39e9e2b9",
+        "pane_id": "%13",
+        "trigger_message": "Read C:/Users/xueyihan/Desktop/oh-my-product/.omx/state/team/p0-oh-my-product-1-in-39e9e2b9/mailbox/leader-fixed.json; new msg from worker-4. Review it; decide next step.",
+        "intent": "pending-mailbox-review",
+        "message_id": "c83dfecc-3e33-481d-b88a-fc4b6ac52edf",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "eea6854a-2220-4e39-adc3-30044e842b6e",
+      "target": "leader-fixed",
+      "status": "notified",
+      "created_at": "2026-06-04T04:24:29.481Z",
+      "notified_at": "2026-06-04T04:24:31.786Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:leader_mailbox_notified",
+      "metadata": {
+        "kind": "mailbox",
+        "team_name": "p0-oh-my-product-1-in-39e9e2b9",
+        "pane_id": "%13",
+        "trigger_message": "Read C:/Users/xueyihan/Desktop/oh-my-product/.omx/state/team/p0-oh-my-product-1-in-39e9e2b9/mailbox/leader-fixed.json; new msg from worker-1. Review it; decide next step.",
+        "intent": "pending-mailbox-review",
+        "message_id": "1911b2a5-91f4-4652-9220-9af9c6968599",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "64feab68-1b2f-46db-8882-2b701c9abe5a",
+      "target": "leader-fixed",
+      "status": "notified",
+      "created_at": "2026-06-04T04:24:29.523Z",
+      "notified_at": "2026-06-04T04:24:32.160Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:leader_mailbox_notified",
+      "metadata": {
+        "kind": "mailbox",
+        "team_name": "p0-oh-my-product-1-in-39e9e2b9",
+        "pane_id": "%13",
+        "trigger_message": "Read C:/Users/xueyihan/Desktop/oh-my-product/.omx/state/team/p0-oh-my-product-1-in-39e9e2b9/mailbox/leader-fixed.json; new msg from worker-5. Review it; decide next step.",
+        "intent": "pending-mailbox-review",
+        "message_id": "b4d2e969-55c2-4b2d-9218-0b9a927caf27",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "3b0cd54e-865c-436a-ab3e-33bd24d9f80d",
+      "target": "leader-fixed",
+      "status": "notified",
+      "created_at": "2026-06-04T04:34:53.417Z",
+      "notified_at": "2026-06-04T04:34:55.856Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:leader_mailbox_notified",
+      "metadata": {
+        "kind": "mailbox",
+        "team_name": "p0-oh-my-product-1-in-39e9e2b9",
+        "pane_id": "%13",
+        "trigger_message": "Read C:/Users/xueyihan/Desktop/oh-my-product/.omx/state/team/p0-oh-my-product-1-in-39e9e2b9/mailbox/leader-fixed.json; new msg from worker-2. Review it; decide next step.",
+        "intent": "pending-mailbox-review",
+        "message_id": "1b51e640-2287-4cc8-aac4-7398a3e5b7eb",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    },
+    {
+      "request_id": "b8a023df-18d5-49e2-8b99-9c4271d6780a",
+      "target": "leader-fixed",
+      "status": "notified",
+      "created_at": "2026-06-04T04:35:28.454Z",
+      "notified_at": "2026-06-04T04:35:31.043Z",
+      "delivered_at": null,
+      "failed_at": null,
+      "reason": "fallback_confirmed:leader_mailbox_notified",
+      "metadata": {
+        "kind": "mailbox",
+        "team_name": "p0-oh-my-product-1-in-39e9e2b9",
+        "pane_id": "%13",
+        "trigger_message": "Read C:/Users/xueyihan/Desktop/oh-my-product/.omx/state/team/p0-oh-my-product-1-in-39e9e2b9/mailbox/leader-fixed.json; new msg from worker-3. Review it; decide next step.",
+        "intent": "pending-mailbox-review",
+        "message_id": "eec10778-5739-4e2e-a310-835f9f2fbf22",
+        "transport_preference": "hook_preferred_with_fallback",
+        "fallback_allowed": true,
+        "attempt_count": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-capability",
+  "description": "Main desktop window permissions for IPC, shell sidecar, and folder picker dialog.",
+  "windows": ["main", "project-picker", "strategy-picker", "proposal-review", "strategy-details"],
+  "permissions": [
+    "core:default",
+    "core:webview:allow-create-webview-window",
+    "core:window:allow-center",
+    "core:window:allow-close",
+    "core:window:allow-create",
+    "core:window:allow-destroy",
+    "core:window:allow-hide",
+    "core:window:allow-set-focus",
+    "core:window:allow-set-min-size",
+    "core:window:allow-set-size",
+    "core:window:allow-show",
+    "dialog:default"
+  ]
+}

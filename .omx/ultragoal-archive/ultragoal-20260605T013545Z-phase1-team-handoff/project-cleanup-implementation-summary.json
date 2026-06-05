@@ -1,0 +1,47 @@
+{
+  "changed_files": [
+    ".gitignore",
+    ".omx/context/project-cleanup-obsolete-content-20260603T072317Z.md",
+    ".omx/plans/prd-project-cleanup-obsolete-content.md",
+    ".omx/plans/test-spec-project-cleanup-obsolete-content.md",
+    ".omx/ultragoal/project-cleanup-obsolete-content-ledger.md",
+    ".omx/ultragoal/project-cleanup-delete-manifest.json",
+    ".omx/ultragoal/project-cleanup-delete-result.json",
+    ".omx/ultragoal/project-cleanup-post-verify-clean-result.json"
+  ],
+  "deleted_paths": [
+    "output/",
+    "test-results/",
+    "engine/.pytest_cache/",
+    "engine/build/",
+    "src-tauri/target/",
+    "engine/e2e.log",
+    "engine/probe.log",
+    "engine/probe2.log",
+    ".omx-vite*.log/.pid",
+    ".omx-ui-vite.pid",
+    ".omx-tauri-dev-test*.log",
+    "gen.py",
+    "ipc_new.py",
+    "test_ipc.py",
+    "write_files.py",
+    "run.ps1",
+    "test_write.txt",
+    "nul",
+    "engine/**/__pycache__/"
+  ],
+  "preserved": [
+    "src-tauri/binaries/ohmyproduct-engine-x86_64-pc-windows-msvc.exe",
+    "src-tauri/binaries/ohmyproduct-engine-x86_64-pc-windows-msvc.pdb",
+    "src-tauri/binaries/ohmyproduct-engine.exe",
+    "ui/src/*",
+    "engine/ohmyproduct/*",
+    "engine/tests/*",
+    "docs/*"
+  ],
+  "verification": [
+    "npm run ui:build PASS",
+    "npx tsc -p ui/tsconfig.json --noEmit PASS",
+    "python -m pytest engine/tests PASS: 34 passed, 5 skipped"
+  ]
+}

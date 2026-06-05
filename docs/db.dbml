@@ -1,0 +1,214 @@
+// oh-my-product DB schema (DBML)
+// Target: SQLite. All tables prefixed omp_.
+// Authoritative reference: docs/design.md sections 6, 7, 8, 10.
+
+Project oh_my_product {
+  database_type: 'SQLite'
+  Note: '''
+  Local-first product self-improvement engine.
+  All evidence must be traceable to file/line, screenshot, or verification id.
+  '''
+}
+
+// ---------------------------------------------------------------
+// Identity and snapshots
+// ---------------------------------------------------------------
+
+Table omp_projects {
+  id          text [pk]
+  name        text [not null]
+  root_path   text
+  repo_url    text
+  goal        text
+  created_at  text [not null]
+  updated_at  text [not null]
+}
+
+Table omp_snapshots {
+  id              text [pk]
+  project_id      text [not null, ref: > omp_projects.id]
+  taken_at        text [not null]
+  file_tree_hash  text [not null]
+  mode            text [not null, note: 'CHECK mode IN (full, incremental)']
+  stats_json      text [not null]
+
+  indexes {
+    (project_id, taken_at) [name: 'idx_snapshots_project_time']
+  }
+}
+
+Table omp_file_summaries {
+  id            text [pk]
+  snapshot_id   text [not null, ref: > omp_snapshots.id]
+  path          text [not null]
+  summary       text [not null]
+  ref_start     int
+  ref_end       int
+  content_hash  text [not null]
+
+  indexes {
+    (snapshot_id, path) [name: 'idx_filesum_snap_path']
+  }
+}
+
+// ---------------------------------------------------------------
+// Loop runs and agent invocations
+// ---------------------------------------------------------------
+
+Table omp_loop_runs {
+  id              text [pk]
+  project_id      text [not null, ref: > omp_projects.id]
+  snapshot_id     text [not null, ref: > omp_snapshots.id]
+  memory_version  int  [not null]
+  state           text [not null, note: 'running | awaiting_retry | awaiting_second_pass | blocked | success | next_round | no_actionable | cancelled']
+  arbiter_outcome text [note: 'final_pain | next_round | no_actionable']
+  started_at      text [not null]
+  ended_at        text
+  final_pain_id   text
+}
+
+Table omp_agent_invocations {
+  id                 text [pk]
+  run_id             text [not null, ref: > omp_loop_runs.id]
+  agent_id           text [not null, note: 'desire | pain | pain_second | feedback | arbiter | verifier']
+  model_id           text [not null]
+  provider           text [not null]
+  input_hash         text [not null]
+  output_artifact_id text
+  requested_scopes   text [not null, note: 'JSON array of memory scopes']
+  started_at         text [not null]
+  ended_at           text
+  tokens_in          int
+  tokens_out         int
+  status             text [not null, note: 'ok | denied | timeout | transient_failed | route_failed | contract_failed | policy_failed | superseded']
+
+  indexes {
+    (run_id, agent_id) [name: 'idx_invok_run_agent']
+  }
+}
+
+Table omp_artifacts {
+  id            text [pk]
+  run_id        text [not null, ref: > omp_loop_runs.id]
+  agent_id      text [not null]
+  kind          text [not null, note: 'desire | pain | pain_second | feedback | arbiter']
+  payload_json  text [not null]
+  evidence_refs text [not null, note: 'JSON array of EvidenceRef']
+  created_at    text [not null]
+}
+
+// ---------------------------------------------------------------
+// Pains, evidence, aspirations
+// ---------------------------------------------------------------
+
+Table omp_pains {
+  id             text [pk]
+  project_id     text [not null, ref: > omp_projects.id]
+  capability_id  text [not null]
+  title          text [not null]
+  body           text
+  status         text [not null, note: 'open | healed | partially_healed | recurring | ignored | invalid | candidate_only']
+  confidence     real [not null]
+  flags_json     text [not null]
+  first_seen_at  text [not null]
+  last_seen_at   text [not null]
+  source_run_id  text [ref: > omp_loop_runs.id]
+
+  indexes {
+    (project_id, status) [name: 'idx_pains_proj_status']
+  }
+}
+
+Table omp_pain_evidence {
+  id         text [pk]
+  pain_id    text [not null, ref: > omp_pains.id]
+  kind       text [not null, note: 'repo | runtime | vision | memory']
+  ref        text [not null]
+  blob_path  text
+}
+
+Table omp_aspirations {
+  id             text [pk]
+  project_id     text [not null, ref: > omp_projects.id]
+  desire_run_id  text [not null, ref: > omp_loop_runs.id]
+  capability_id  text [not null]
+  title          text [not null]
+  body           text
+  status         text [not null, note: 'parked | promoted | dropped']
+  created_at     text [not null]
+  promoted_at    text
+}
+
+// ---------------------------------------------------------------
+// Improvements, verifications, owner feedback
+// ---------------------------------------------------------------
+
+Table omp_improvements {
+  id              text [pk]
+  pain_id         text [not null, ref: > omp_pains.id]
+  agent_target    text [not null, note: 'claude_code | cursor | aider | generic']
+  prompt          text [not null]
+  scope_json      text [not null]
+  non_goals_json  text [not null]
+  acceptance_json text [not null]
+  status          text [not null, note: 'draft | approved | dispatched | rejected']
+  dispatched_at   text
+}
+
+Table omp_verifications {
+  id              text [pk]
+  improvement_id  text [not null, ref: > omp_improvements.id]
+  ran_at          text [not null]
+  signals_json    text [not null]
+  result          text [not null, note: 'healed | partially_healed | unchanged | failed | invalid']
+}
+
+Table omp_owner_feedback {
+  id          text [pk]
+  project_id  text [not null, ref: > omp_projects.id]
+  target_kind text [not null, note: 'pain | improvement | aspiration | verification']
+  target_id   text [not null]
+  action      text [not null, note: 'approve | edit | dispatch | mark_fixed | ignore | snooze | correct | promote_now | drop']
+  note        text
+  created_at  text [not null]
+}
+
+// ---------------------------------------------------------------
+// Audit log, retry queue, schema meta
+// ---------------------------------------------------------------
+
+Table omp_audit_log {
+  id           text [pk]
+  project_id   text
+  actor        text [not null, note: 'owner | engine | adapter:<name>']
+  event        text [not null]
+  payload_json text [not null]
+  created_at   text [not null]
+}
+
+Table omp_retry_queue {
+  id              text [pk]
+  run_id          text [not null, ref: > omp_loop_runs.id]
+  agent_id        text [not null]
+  model_id        text [not null]
+  provider        text [not null]
+  input_hash      text [not null]
+  failure_kind    text [not null, note: 'transient | route | contract | policy']
+  last_error_code int
+  last_error_msg  text
+  attempts        int  [not null, default: 0]
+  next_attempt_at text [note: 'ISO timestamp; NULL when needs_owner']
+  status          text [not null, note: 'pending | running | succeeded | failed | needs_owner | cancelled']
+  created_at      text [not null]
+  updated_at      text [not null]
+
+  indexes {
+    (status, next_attempt_at) [name: 'idx_retry_due']
+  }
+}
+
+Table omp_schema_meta {
+  key   text [pk]
+  value text [not null]
+  Note: 'Required rows: schema_version, memory_version. memory_version increments on every successful pain/owner_feedback/verification write (E4).'
+}

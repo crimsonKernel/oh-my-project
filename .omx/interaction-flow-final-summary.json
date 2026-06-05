@@ -1,0 +1,37 @@
+{
+  "changed_files": [
+    "ui/src/App.tsx",
+    "ui/src/strategySelection.ts",
+    "ui/src/components/StrategyCompilerPage.tsx",
+    "ui/src/components/StrategyDetailsWindow.tsx",
+    ".omx/tests/strategy-selection-regression.cjs",
+    ".omx/plans/prd-interaction-flow-repair.md",
+    ".omx/plans/test-spec-interaction-flow-repair.md",
+    ".omx/interaction-flow-ultraqa.json"
+  ],
+  "qa": {
+    "clean": true,
+    "limitation": "Browser iab unavailable; no live Tauri multi-window click-through executed.",
+    "artifact": ".omx/interaction-flow-ultraqa.json"
+  },
+  "completed_at": "2026-06-03T11:56:02Z",
+  "task": "interaction-flow-repair",
+  "review": {
+    "architect": {
+      "verdict": "APPROVE",
+      "agent": "019e8d47-6bc5-7a70-8977-0c125c7172a2",
+      "architectural_status": "CLEAR"
+    },
+    "code_review": {
+      "verdict": "APPROVE",
+      "agent": "019e8d47-5015-7dc2-85d8-12d8e06a0ee9",
+      "architectural_status": "CLEAR"
+    }
+  },
+  "verification": [
+    "node .omx/tests/strategy-selection-regression.cjs PASS",
+    "npx tsc -p ui/tsconfig.json --noEmit PASS",
+    "npm run ui:build PASS",
+    "python -m pytest engine/tests PASS: 34 passed, 5 skipped, 77 warnings"
+  ]
+}

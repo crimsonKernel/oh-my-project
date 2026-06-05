@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "active": false,
+  "skill": "ralplan",
+  "keyword": "$ralplan",
+  "phase": "planning",
+  "activated_at": "2026-06-05T01:07:33.739Z",
+  "updated_at": "2026-06-05T01:16:00.943Z",
+  "source": "keyword-detector",
+  "session_id": "019e953f-6e69-7ee0-914c-6c782e3d748a",
+  "turn_id": "019e9552-2857-7742-8c9d-5856cefe57df",
+  "active_skills": [],
+  "initialized_mode": "ralplan",
+  "initialized_state_path": ".omx/state/sessions/019e953f-6e69-7ee0-914c-6c782e3d748a/ralplan-state.json"
+}

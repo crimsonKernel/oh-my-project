@@ -1,0 +1,1405 @@
+{
+  "openrpc": "1.2.6",
+  "info": {
+    "title": "oh-my-product Engine IPC",
+    "version": "0.2.0",
+    "description": "JSON-RPC 2.0 over Tauri sidecar stdio. UI must not send agent_id; it is engine-internal."
+  },
+  "servers": [
+    {
+      "name": "stdio",
+      "url": "stdio://ohmyproduct-engine",
+      "summary": "Tauri sidecar standard input / output transport"
+    }
+  ],
+  "methods": [
+    {
+      "name": "engine.ping",
+      "summary": "Liveness probe",
+      "params": [],
+      "result": {
+        "name": "PingResult",
+        "schema": {
+          "type": "object",
+          "required": [
+            "ok",
+            "status",
+            "version",
+            "started_at",
+            "uptime_ms"
+          ],
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            },
+            "status": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "started_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "uptime_ms": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "engine.doctor",
+      "summary": "Environment, provider routes and retry queue health",
+      "params": [],
+      "result": {
+        "name": "DoctorResult",
+        "schema": {
+          "type": "object",
+          "required": [
+            "python",
+            "playwright",
+            "openai_key",
+            "disk",
+            "providers",
+            "routes",
+            "retry_queue_depth",
+            "blocked_runs"
+          ],
+          "properties": {
+            "python": {
+              "type": "object"
+            },
+            "playwright": {
+              "type": "object"
+            },
+            "openai_key": {
+              "type": "object"
+            },
+            "disk": {
+              "type": "object"
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "providers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "reachable",
+                  "key_present"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "reachable": {
+                    "type": "boolean"
+                  },
+                  "key_present": {
+                    "type": "boolean"
+                  },
+                  "last_check_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            },
+            "routes": {
+              "type": "object",
+              "required": [
+                "desire",
+                "pain",
+                "pain_second",
+                "feedback"
+              ],
+              "properties": {
+                "desire": {
+                  "$ref": "#/components/schemas/RouteHealth"
+                },
+                "pain": {
+                  "$ref": "#/components/schemas/RouteHealth"
+                },
+                "pain_second": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/RouteHealth"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "distinct_from_pain"
+                      ],
+                      "properties": {
+                        "distinct_from_pain": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "feedback": {
+                  "$ref": "#/components/schemas/RouteHealth"
+                }
+              }
+            },
+            "retry_queue_depth": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "blocked_runs": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "project.open",
+      "summary": "Open or create a project from a local path or repo URL",
+      "params": [
+        {
+          "name": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "goal",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "name",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "ProjectOpenResult",
+        "schema": {
+          "type": "object",
+          "required": [
+            "id",
+            "projectId",
+            "name",
+            "root_path",
+            "rootPath"
+          ],
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "projectId": {
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "root_path": {
+              "type": "string"
+            },
+            "rootPath": {
+              "type": "string"
+            },
+            "goal": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "project.autoinit",
+      "summary": "Initialize project understanding from repository evidence using the Desire agent; no path-name or template guessing.",
+      "params": [
+        {
+          "name": "projectId",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "rootPath",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "ProjectAutoInitResult",
+        "schema": {
+          "$ref": "#/components/schemas/ProjectAutoInit"
+        }
+      }
+    },
+    {
+      "name": "project.list",
+      "params": [],
+      "result": {
+        "name": "ProjectList",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Project"
+          }
+        }
+      }
+    },
+    {
+      "name": "snapshot.scan",
+      "summary": "Run a full or incremental scan",
+      "params": [
+        {
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "mode",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "full",
+              "incremental"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "name": "ScanResult",
+        "schema": {
+          "type": "object",
+          "required": [
+            "snapshot_id",
+            "stats"
+          ],
+          "properties": {
+            "snapshot_id": {
+              "type": "string"
+            },
+            "stats": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "loop.run",
+      "summary": "Start a reasoning round (Desire/Pain/Feedback + Arbiter)",
+      "params": [
+        {
+          "name": "projectId",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "rootPath",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "LoopStatus",
+        "schema": {
+          "$ref": "#/components/schemas/LoopStatus"
+        }
+      }
+    },
+    {
+      "name": "loop.status",
+      "params": [
+        {
+          "name": "runId",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "result": {
+        "name": "LoopStatus",
+        "schema": {
+          "$ref": "#/components/schemas/LoopStatus"
+        }
+      }
+    },
+    {
+      "name": "loop.cancel",
+      "params": [
+        {
+          "name": "run_id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "reason",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "Ack",
+        "schema": {
+          "$ref": "#/components/schemas/Ack"
+        }
+      }
+    },
+    {
+      "name": "pain.list",
+      "params": [
+        {
+          "name": "projectId",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "filter",
+          "required": false,
+          "schema": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "name": "PainList",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/PainSummary"
+          }
+        }
+      }
+    },
+    {
+      "name": "pain.detail",
+      "params": [
+        {
+          "name": "pain_id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "PainDetail",
+        "schema": {
+          "type": "object",
+          "required": [
+            "pain",
+            "evidences",
+            "history"
+          ],
+          "properties": {
+            "pain": {
+              "$ref": "#/components/schemas/PainSummary"
+            },
+            "evidences": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/EvidenceRef"
+              }
+            },
+            "history": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "aspiration.list",
+      "params": [
+        {
+          "name": "projectId",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "result": {
+        "name": "AspirationList",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Aspiration"
+          }
+        }
+      }
+    },
+    {
+      "name": "aspiration.promote",
+      "summary": "Owner forces an aspiration to be considered now",
+      "params": [
+        {
+          "name": "aspiration_id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "Ack",
+        "schema": {
+          "$ref": "#/components/schemas/Ack"
+        }
+      }
+    },
+    {
+      "name": "task.compile",
+      "params": [
+        {
+          "name": "painId",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "agentTarget",
+          "required": false,
+          "schema": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "name": "TaskCompileResult",
+        "schema": {
+          "type": "object",
+          "required": [
+            "improvement_id",
+            "improvementId",
+            "task"
+          ],
+          "properties": {
+            "improvement_id": {
+              "type": "integer"
+            },
+            "improvementId": {
+              "type": "integer"
+            },
+            "task": {
+              "$ref": "#/components/schemas/CompiledTask"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "task.dispatch",
+      "params": [
+        {
+          "name": "task_id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "channel",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "github_issue",
+              "email",
+              "cli",
+              "branch"
+            ]
+          }
+        },
+        {
+          "name": "dry_run",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      ],
+      "result": {
+        "name": "DispatchResult",
+        "schema": {
+          "type": "object",
+          "required": [
+            "status",
+            "audit_id"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "sent",
+                "drafted",
+                "rejected"
+              ]
+            },
+            "audit_id": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "verify.run",
+      "params": [
+        {
+          "name": "improvementId",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "rootPath",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "url",
+          "required": false,
+          "schema": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "name": "VerifyResult",
+        "schema": {
+          "type": "object",
+          "required": [
+            "verification_id",
+            "verificationId",
+            "result",
+            "signals"
+          ],
+          "properties": {
+            "verification_id": {
+              "type": "integer"
+            },
+            "verificationId": {
+              "type": "integer"
+            },
+            "result": {
+              "type": "string"
+            },
+            "signals": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "feedback.record",
+      "params": [
+        {
+          "name": "targetKind",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "targetId",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "action",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "Ack",
+        "schema": {
+          "$ref": "#/components/schemas/Ack"
+        }
+      }
+    },
+    {
+      "name": "audit.tail",
+      "params": [
+        {
+          "name": "projectId",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "result": {
+        "name": "AuditEvents",
+        "schema": {
+          "type": "object",
+          "required": [
+            "events"
+          ],
+          "properties": {
+            "events": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "retry.queue",
+      "params": [],
+      "result": {
+        "name": "RetryQueue",
+        "schema": {
+          "type": "object",
+          "required": [
+            "items"
+          ],
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/RetryQueueItem"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "components": {
+    "errors": [
+      {
+        "code": -32040,
+        "message": "PythonMissing"
+      },
+      {
+        "code": -32041,
+        "message": "OpenAIKeyMissing"
+      },
+      {
+        "code": -32042,
+        "message": "ProjectPathInvalid"
+      },
+      {
+        "code": -32043,
+        "message": "LoopBlocked"
+      },
+      {
+        "code": -32044,
+        "message": "SidecarCrash"
+      },
+      {
+        "code": -32045,
+        "message": "EngineUnavailable"
+      }
+    ],
+    "schemas": {
+      "Ack": {
+        "type": "object",
+        "required": [
+          "ok"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        }
+      },
+      "RouteHealth": {
+        "type": "object",
+        "required": [
+          "provider",
+          "model",
+          "healthy"
+        ],
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "healthy": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Project": {
+        "type": "object",
+        "required": [
+          "id",
+          "projectId",
+          "name",
+          "root_path",
+          "rootPath"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "projectId": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "root_path": {
+            "type": "string"
+          },
+          "rootPath": {
+            "type": "string"
+          },
+          "goal": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "ProjectSnapshot": {
+        "type": "object",
+        "required": [
+          "id",
+          "project_id",
+          "taken_at",
+          "file_tree_hash",
+          "summaries"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "taken_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "file_tree_hash": {
+            "type": "string"
+          },
+          "summaries": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "PainStatus": {
+        "type": "string",
+        "enum": [
+          "open",
+          "healed",
+          "partially_healed",
+          "recurring",
+          "ignored",
+          "invalid",
+          "candidate_only"
+        ]
+      },
+      "PainSummary": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "status",
+          "flags",
+          "evidence_refs"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRef"
+            }
+          }
+        }
+      },
+      "EvidenceRef": {
+        "type": "object",
+        "required": [
+          "kind",
+          "uri",
+          "hash"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "repo",
+              "runtime",
+              "vision",
+              "memory",
+              "verification"
+            ]
+          },
+          "uri": {
+            "type": "string"
+          },
+          "hash": {
+            "type": "string"
+          }
+        }
+      },
+      "FinalPain": {
+        "type": "object",
+        "required": [
+          "pain_id",
+          "capability_id",
+          "title",
+          "description",
+          "consequence",
+          "scope_paths",
+          "evidence_refs",
+          "confidence",
+          "flags",
+          "feedback_decision"
+        ],
+        "properties": {
+          "pain_id": {
+            "type": "string"
+          },
+          "capability_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "consequence": {
+            "type": "string"
+          },
+          "scope_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRef"
+            }
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "feedback_decision": {
+            "type": "string",
+            "enum": [
+              "continue"
+            ]
+          }
+        }
+      },
+      "Aspiration": {
+        "type": "object",
+        "required": [
+          "id",
+          "capability_id",
+          "title",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "capability_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "parked",
+              "promoted",
+              "dropped"
+            ]
+          },
+          "blocked_by": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "CompiledTask": {
+        "type": "object",
+        "required": [
+          "task_id",
+          "taskId",
+          "pain_id",
+          "painId",
+          "agent_target",
+          "agentTarget",
+          "title",
+          "motivation",
+          "evidence_refs",
+          "scope_paths",
+          "non_goals",
+          "prompt",
+          "acceptance_criteria",
+          "verification_plan"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "taskId": {
+            "type": "string"
+          },
+          "pain_id": {
+            "type": "integer"
+          },
+          "painId": {
+            "type": "integer"
+          },
+          "agent_target": {
+            "type": "string"
+          },
+          "agentTarget": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "motivation": {
+            "type": "string"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRef"
+            }
+          },
+          "scope_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "non_goals": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "verification_plan": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "LoopStatus": {
+        "type": "object",
+        "required": [
+          "run_id",
+          "runId",
+          "state",
+          "needs_owner_action"
+        ],
+        "properties": {
+          "run_id": {
+            "type": "integer"
+          },
+          "runId": {
+            "type": "integer"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "running",
+              "awaiting_retry",
+              "awaiting_second_pass",
+              "blocked",
+              "success",
+              "next_round",
+              "no_actionable",
+              "cancelled"
+            ]
+          },
+          "outcome": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "final_pain_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "finalPainId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "needs_owner_action": {
+            "type": "boolean"
+          }
+        }
+      },
+      "RetryQueueItem": {
+        "type": "object",
+        "required": [
+          "id",
+          "run_id",
+          "agent_id",
+          "provider",
+          "model_id",
+          "failure_kind",
+          "attempts",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": "string"
+          },
+          "agent_id": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "model_id": {
+            "type": "string"
+          },
+          "failure_kind": {
+            "type": "string",
+            "enum": [
+              "transient",
+              "route",
+              "contract",
+              "policy"
+            ]
+          },
+          "last_error_code": {
+            "type": "integer"
+          },
+          "last_error_msg": {
+            "type": "string"
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "next_attempt_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "running",
+              "succeeded",
+              "failed",
+              "needs_owner",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "OwnerFacingError": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "recovery"
+            ],
+            "properties": {
+              "recovery": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "Capability": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "CandidateNeed": {
+        "type": "object",
+        "required": [
+          "capability_id",
+          "title",
+          "scope_paths"
+        ],
+        "properties": {
+          "capability_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "scope_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AspirationalNeed": {
+        "type": "object",
+        "required": [
+          "capability_id",
+          "title"
+        ],
+        "properties": {
+          "capability_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "ProjectAutoInit": {
+        "type": "object",
+        "required": [
+          "project_id",
+          "projectId",
+          "run_id",
+          "runId",
+          "snapshot_id",
+          "snapshotId",
+          "product_target",
+          "productTarget",
+          "missing_caps",
+          "missingCaps",
+          "candidate_needs",
+          "candidateNeeds",
+          "aspirational_needs",
+          "aspirationalNeeds"
+        ],
+        "properties": {
+          "project_id": {
+            "type": "integer"
+          },
+          "projectId": {
+            "type": "integer"
+          },
+          "run_id": {
+            "type": "integer"
+          },
+          "runId": {
+            "type": "integer"
+          },
+          "snapshot_id": {
+            "type": "integer"
+          },
+          "snapshotId": {
+            "type": "integer"
+          },
+          "product_target": {
+            "type": "string"
+          },
+          "productTarget": {
+            "type": "string"
+          },
+          "missing_caps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Capability"
+            }
+          },
+          "missingCaps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Capability"
+            }
+          },
+          "candidate_needs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CandidateNeed"
+            }
+          },
+          "candidateNeeds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CandidateNeed"
+            }
+          },
+          "aspirational_needs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AspirationalNeed"
+            }
+          },
+          "aspirationalNeeds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AspirationalNeed"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "active": false,
+  "mode": "team",
+  "iteration": 0,
+  "max_iterations": 50,
+  "current_phase": "cancelled",
+  "task_description": "按 P0 修复 oh-my-product 的真实可用闭环。分工：1 ingestion/evidence refs，2 run loop/strategy selection，3 task compiler/owner feedback，4 verification runner/memory writeback，5 tests/regression/build verification。禁止 mock-first 和 placeholder 输出；所有结论必须可追溯到真实项目证据；完成后运行 engine tests、UI build/typecheck、Tauri smoke 可行性检查。",
+  "started_at": "2026-06-04T04:22:42.362Z",
+  "tmux_pane_id": "%13",
+  "tmux_pane_set_at": "2026-06-04T04:22:42.362Z",
+  "team_name": "p0-oh-my-product-1-in-39e9e2b9",
+  "display_name": "p0-oh-my-product-1-ingestion-e",
+  "agent_count": 5,
+  "agent_types": "executor",
+  "available_agent_types": [
+    "analyst",
+    "api-reviewer",
+    "architect",
+    "build-fixer",
+    "code-reviewer",
+    "code-simplifier",
+    "critic",
+    "debugger",
+    "dependency-expert",
+    "designer",
+    "executor",
+    "explore",
+    "explore-harness",
+    "git-master",
+    "information-architect",
+    "performance-reviewer",
+    "planner",
+    "product-analyst",
+    "product-manager",
+    "prometheus-strict-metis",
+    "prometheus-strict-momus",
+    "prometheus-strict-oracle",
+    "qa-tester",
+    "quality-reviewer",
+    "quality-strategist",
+    "researcher",
+    "scholastic",
+    "security-reviewer",
+    "sisyphus-lite",
+    "style-reviewer",
+    "team-executor",
+    "team-orchestrator",
+    "test-engineer",
+    "ux-researcher",
+    "verifier",
+    "vision",
+    "writer"
+  ],
+  "staffing_summary": "designer x1 (primary delivery lane, high reasoning); test-engineer x1 (verification + regression lane, medium reasoning); debugger x1 (specialist support lane, high reasoning); designer x2 (extra implementation capacity, high reasoning)",
+  "staffing_allocations": [
+    {
+      "role": "designer",
+      "count": 1,
+      "reason": "primary delivery lane",
+      "reasoningEffort": "high"
+    },
+    {
+      "role": "test-engineer",
+      "count": 1,
+      "reason": "verification + regression lane",
+      "reasoningEffort": "medium"
+    },
+    {
+      "role": "debugger",
+      "count": 1,
+      "reason": "specialist support lane",
+      "reasoningEffort": "high"
+    },
+    {
+      "role": "designer",
+      "count": 2,
+      "reason": "extra implementation capacity",
+      "reasoningEffort": "high"
+    }
+  ],
+  "run_outcome": "continue",
+  "completed_at": "2026-06-04T05:07:08.710Z"
+}

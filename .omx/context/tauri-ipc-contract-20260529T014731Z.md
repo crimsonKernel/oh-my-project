@@ -1,0 +1,24 @@
+# Ralph context snapshot: Tauri IPC contract
+
+- Task statement: 打通 Tauri IPC 和 UI/engine 方法契约，直到桌面 UI 能真实跑通 engine.ping, project.open, project.list, pain.list.
+- Desired outcome: React UI calls canonical JSON-RPC methods through Tauri, Rust sidecar bridge sends request and returns parsed JSON-RPC result/error, Python engine accepts canonical params and returns UI-compatible data.
+- Known facts/evidence:
+  - UI currently wraps short method names (ping/openProject/listProjects/listPains) and expects direct result.
+  - Python engine implements dotted methods (engine.ping/project.open/project.list/pain.list) but parameter names are partly root_path/status.
+  - Rust Tauri bridge currently spawns sidecar and writes request, but returns Value::Null and does not read stdout response.
+  - Tests pass for engine unit contracts: python -m pytest engine/tests -q -> 20 passed, 2 skipped before this task.
+  - UI build passes before this task.
+- Constraints:
+  - Keep scope narrow: IPC chain only, no new dependencies unless already present.
+  - Preserve roadmap canonical OpenRPC names.
+  - Must not implement unrelated reasoning/memory improvements.
+  - Desktop software UX from prior turn should remain intact.
+- Unknowns/open questions:
+  - Tauri plugin CommandChild stdout access shape may require checking local crate/API behavior by cargo check.
+  - Sidecar binary may not be present for full tauri runtime; verify at least Rust compile and Python engine IPC.
+- Likely codebase touchpoints:
+  - ui/src/ipc.ts
+  - src-tauri/src/lib.rs
+  - engine/ohmyproduct/ipc.py
+  - engine/tests/test_e2e.py or new IPC test
+  - package build scripts if needed only for verification.

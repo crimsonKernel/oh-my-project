@@ -1,0 +1,146 @@
+
+  [32m[1mVITE[22m v5.4.21[39m  [2mready in [0m[1m655[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m1422[22m/[39m
+[2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[2m20:19:58[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-polish.html[22m
+[2m20:19:58[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/verifyUiPolish.tsx, /src/index.css[22m
+[2m20:57:38[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m20:57:38[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/StrategyCompilerPage.tsx, /src/index.css[22m
+[2m20:57:39[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m20:57:39[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/TaskView.tsx, /src/index.css[22m
+[2m20:57:39[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/StrategyPickerWindow.tsx[22m
+[2m21:01:30[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m21:06:45[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m21:25:30[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-clarity.html[22m
+[2m21:44:27[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-clarity.html[22m
+[2m21:44:27[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/verifyUiClarity.tsx[22m
+[2m21:57:29[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/verifyUiClarity.tsx[22m
+[2m21:57:29[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-clarity.html[22m
+[2m21:59:39[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-clarity.html[22m
+[2m21:59:39[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/verifyUiClarity.tsx[22m
+[2m22:26:04[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-clarity.html[22m
+[2m22:26:04[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/verifyUiClarity.tsx[22m
+[2m22:33:02[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m23:07:56[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m23:09:54[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/StrategyCompilerPage.tsx, /src/index.css[22m
+[2m23:10:44[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/TaskView.tsx, /src/index.css[22m
+[2m23:11:47[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/StrategyPickerWindow.tsx, /src/index.css[22m
+[2m23:33:43[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-clarity.html[22m
+[2m23:36:00[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/verifyUiClarity.tsx[22m
+[2m00:11:29[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-clarity.html[22m
+[2m00:11:29[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/verifyUiClarity.tsx[22m
+[2m00:33:25[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m00:34:12[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[2m00:35:49[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/HistoryDrawer.tsx, /src/index.css[22m
+[2m00:39:11[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/OperationsConsolePage.tsx, /src/index.css[22m
+[2m00:45:57[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m00:47:56[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/OperationsConsolePage.tsx, /src/index.css[22m
+[2m01:07:19[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m01:08:32[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/RunDetailsPage.tsx, /src/index.css[22m
+[2m01:09:34[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/StrategyDetailsWindow.tsx, /src/index.css[22m
+[2m01:36:05[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/AnalysisConsolePage.tsx, /src/index.css[22m
+[2m01:38:21[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/OperationsConsolePage.tsx, /src/index.css[22m
+[2m01:39:02[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/OverviewPage.tsx, /src/index.css[22m
+[2m01:39:37[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/ProjectPickerWindow.tsx, /src/index.css[22m
+[2m01:42:15[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-secondary.html[22m
+[2m01:43:50[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m01:44:38[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-secondary.html[22m
+[2m01:44:38[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/verifyUiSecondary.tsx, /src/index.css[22m
+[2m01:57:36[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/OverviewPage.tsx, /src/index.css[22m
+[2m02:00:11[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m02:00:11[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/PrimaryView.tsx, /src/index.css[22m
+[2m02:00:11[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[2m02:00:11[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/OperationsConsolePage.tsx, /src/index.css[22m
+[2m02:00:11[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/AnalysisConsolePage.tsx, /src/index.css[22m
+[2m02:16:14[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m02:16:14[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/AnalysisConsolePage.tsx, /src/index.css[22m
+[2m02:16:14[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[2m02:16:14[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/ProjectPickerWindow.tsx, /src/index.css[22m
+[2m02:21:18[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/AnalysisConsolePage.tsx, /src/index.css[22m
+[2m02:36:05[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-final.html[22m
+[2m03:00:24[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m03:05:19[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-final.html[22m
+[2m03:10:50[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-final.html[22m
+[2m03:12:16[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-final.html[22m
+[2m03:15:58[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-dom.html[22m
+[2m03:22:53[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-dom.html[22m
+[2m03:24:54[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-dom.html[22m
+[2m03:29:26[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-dom.html[22m
+[2m03:31:37[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-probe.html[22m
+[2m04:08:39[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/TaskView.tsx, /src/components/StrategyCompilerPage.tsx, /src/components/ProjectPickerWindow.tsx, /src/components/ProposalReviewWindow.tsx, /src/components/StrategyDetailsWindow.tsx, /src/components/StrategyPickerWindow.tsx, /src/App.tsx, /src/components/EngineStatus.tsx, /src/components/RunDetailsPage.tsx, /src/components/AnalysisConsolePage.tsx, /src/components/HistoryDrawer.tsx, /src/components/PrimaryView.tsx, /src/components/SettingsPage.tsx[22m
+[2m04:08:39[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[2m04:08:39[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/StrategyCompilerPage.tsx, /src/index.css[22m
+[2m04:08:39[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/PrimaryView.tsx, /src/index.css[22m
+[2m04:08:39[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/AnalysisConsolePage.tsx, /src/index.css[22m
+[2m04:08:39[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/ProjectPickerWindow.tsx, /src/index.css[22m
+[2m04:08:39[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/StrategyPickerWindow.tsx, /src/index.css[22m
+[2m04:23:58[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m04:27:47[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[2m04:33:05[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m05:11:00[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/PrimaryView.tsx, /src/index.css[22m
+[2m05:11:30[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m05:14:58[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mverify-ui-probe.html[22m
+[2m05:17:15[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m08:43:36[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m08:53:48[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/TaskView.tsx, /src/components/StrategyCompilerPage.tsx, /src/components/ProjectPickerWindow.tsx, /src/components/ProposalReviewWindow.tsx, /src/components/StrategyDetailsWindow.tsx, /src/components/StrategyPickerWindow.tsx, /src/App.tsx, /src/components/EngineStatus.tsx, /src/components/RunDetailsPage.tsx, /src/components/AnalysisConsolePage.tsx, /src/components/HistoryDrawer.tsx, /src/components/PrimaryView.tsx, /src/components/SettingsPage.tsx[22m
+[2m08:54:14[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/ProjectPickerWindow.tsx[22m
+[2m08:54:55[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/ProjectPickerWindow.tsx, /src/index.css[22m
+[2m08:56:39[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/ProjectPickerWindow.tsx, /src/index.css[22m
+[2m08:57:12[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[2m08:58:07[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/SettingsPage.tsx, /src/index.css[22m
+[2m09:00:04[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m09:31:40[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/TaskView.tsx, /src/index.css[22m
+[2m09:32:28[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m09:34:29[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/main.tsx, /src/index.css[22m
+[2m09:35:22[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m09:45:21[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/TaskView.tsx, /src/index.css[22m
+[2m09:46:28[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/main.tsx, /src/index.css[22m
+[2m09:47:31[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/TaskView.tsx, /src/components/StrategyCompilerPage.tsx, /src/components/ProjectPickerWindow.tsx, /src/components/ProposalReviewWindow.tsx, /src/components/StrategyDetailsWindow.tsx, /src/components/StrategyPickerWindow.tsx, /src/App.tsx, /src/components/EngineStatus.tsx, /src/components/RunDetailsPage.tsx, /src/components/AnalysisConsolePage.tsx, /src/components/HistoryDrawer.tsx, /src/components/PrimaryView.tsx, /src/components/SettingsPage.tsx[22m
+[2m09:49:43[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/TaskView.tsx, /src/index.css[22m
+[2m09:50:20[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m09:52:46[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m09:57:19[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m10:33:30[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/ProjectPickerWindow.tsx[22m
+[2m10:34:19[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/TaskView.tsx, /src/components/StrategyCompilerPage.tsx, /src/components/ProjectPickerWindow.tsx, /src/components/ProposalReviewWindow.tsx, /src/components/StrategyDetailsWindow.tsx, /src/components/StrategyPickerWindow.tsx, /src/App.tsx, /src/components/EngineStatus.tsx, /src/components/RunDetailsPage.tsx, /src/components/AnalysisConsolePage.tsx, /src/components/HistoryDrawer.tsx, /src/components/PrimaryView.tsx, /src/components/SettingsPage.tsx[22m
+[2m10:37:36[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/ProjectPickerWindow.tsx, /src/index.css[22m
+[2m10:39:49[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/ProjectPickerWindow.tsx, /src/index.css[22m
+[2m10:42:15[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m10:42:49[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[2m10:43:35[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m10:44:13[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[2m11:45:01[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/TaskView.tsx, /src/components/StrategyCompilerPage.tsx, /src/components/ProposalReviewWindow.tsx, /src/components/StrategyDetailsWindow.tsx, /src/components/StrategyPickerWindow.tsx, /src/App.tsx, /src/components/EngineStatus.tsx, /src/components/RunDetailsPage.tsx, /src/components/AnalysisConsolePage.tsx, /src/components/HistoryDrawer.tsx, /src/components/PrimaryView.tsx, /src/components/SettingsPage.tsx[22m
+[2m11:46:52[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/TaskView.tsx, /src/components/StrategyCompilerPage.tsx, /src/components/ProposalReviewWindow.tsx, /src/components/StrategyDetailsWindow.tsx, /src/components/StrategyPickerWindow.tsx, /src/App.tsx, /src/components/EngineStatus.tsx, /src/components/RunDetailsPage.tsx, /src/components/AnalysisConsolePage.tsx, /src/components/HistoryDrawer.tsx, /src/components/PrimaryView.tsx, /src/components/SettingsPage.tsx[22m
+[2m11:49:34[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[2m11:49:56[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[2m11:50:12[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[2m11:50:27[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[2m11:50:50[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[2m11:51:43[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[2m11:52:09[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[2m11:53:19[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[2m11:53:56[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/StrategyCompilerPage.tsx, /src/index.css[22m
+[2m11:55:49[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/TaskView.tsx, /src/index.css[22m
+[2m11:57:14[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m11:58:38[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m12:00:46[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/StrategyCompilerPage.tsx, /src/index.css[22m
+[2m12:11:27[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/TaskView.tsx, /src/index.css[22m
+[2m12:11:55[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/StrategyCompilerPage.tsx, /src/index.css[22m
+[2m12:13:26[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m12:46:51[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/TaskView.tsx, /src/index.css[22m
+[2m14:00:20[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/TaskView.tsx, /src/components/StrategyCompilerPage.tsx, /src/components/ProposalReviewWindow.tsx, /src/components/StrategyDetailsWindow.tsx, /src/components/StrategyPickerWindow.tsx, /src/App.tsx, /src/components/EngineStatus.tsx, /src/components/RunDetailsPage.tsx, /src/components/AnalysisConsolePage.tsx, /src/components/HistoryDrawer.tsx, /src/components/PrimaryView.tsx, /src/components/SettingsPage.tsx[22m
+[2m14:01:14[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/projectWorkflow.ts[22m
+[2m14:02:14[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/ProjectPickerWindow.tsx, /src/index.css[22m
+[2m14:05:05[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/SettingsPage.tsx, /src/index.css[22m
+[2m14:20:32[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/SettingsPage.tsx, /src/index.css[22m
+[2m14:21:16[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m14:23:27[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/StrategyCompilerPage.tsx, /src/index.css[22m
+[2m14:23:27[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/i18n.tsx, /src/index.css[22m
+[2m14:23:27[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m21:05:37[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/StrategyCompilerPage.tsx, /src/index.css[22m
+[2m21:08:53[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m22:22:22[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m22:50:02[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m23:15:32[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m23:40:05[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m

@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oh-my-product.local/schemas/artifacts.schema.json",
+  "title": "oh-my-product Agent Artifacts",
+  "description": "Authoritative schema for inter-agent communication. Strictly forbids fields that would leak context between agents. Cross-references docs/design.md sections 5 and 10.",
+  "type": "object",
+  "$defs": {
+    "EvidenceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "uri", "hash"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["repo", "runtime", "vision", "memory", "verification"]
+        },
+        "uri": { "type": "string", "minLength": 1 },
+        "hash": { "type": "string", "minLength": 1 }
+      }
+    },
+    "Capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+          "description": "Stable lowercase dotted id, e.g. auth.session_persist"
+        },
+        "name": { "type": "string", "minLength": 1 }
+      }
+    },
+    "CandidateNeed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability", "expected_signal", "scope_paths"],
+      "properties": {
+        "capability": { "$ref": "#/$defs/Capability" },
+        "expected_signal": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A claim Pain can attempt to falsify against the snapshot."
+        },
+        "scope_paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "AspirationalNeed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability", "rationale"],
+      "properties": {
+        "capability": { "$ref": "#/$defs/Capability" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "blocked_by": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    },
+    "DesireArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["product_target", "missing_caps", "candidate_needs", "aspirational_needs", "generated_at"],
+      "properties": {
+        "product_target": { "type": "string", "minLength": 1 },
+        "missing_caps": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Capability" }
+        },
+        "candidate_needs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CandidateNeed" }
+        },
+        "aspirational_needs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AspirationalNeed" }
+        },
+        "generated_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "PrimaryPain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability_id", "title", "consequence", "scope_paths"],
+      "properties": {
+        "capability_id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "consequence": { "type": "string", "minLength": 1 },
+        "scope_paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "PainEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "claim", "weight"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/EvidenceRef" },
+        "claim": { "type": "string", "minLength": 1 },
+        "weight": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "RejectedCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability_id", "reason_ref"],
+      "properties": {
+        "capability_id": { "type": "string", "minLength": 1 },
+        "reason_ref": { "$ref": "#/$defs/EvidenceRef" }
+      }
+    },
+    "PainArtifact": {
+      "type": "object",
+      "description": "Output of Pain (primary or second pass). Schema forbids any reasoning or rationale free-text field that would leak into downstream agents.",
+      "additionalProperties": false,
+      "required": ["primary_pain", "evidence_refs", "confidence", "rejected_candidates", "generated_at"],
+      "properties": {
+        "primary_pain": { "$ref": "#/$defs/PrimaryPain" },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/PainEvidence" }
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "rejected_candidates": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/RejectedCandidate" }
+        },
+        "generated_at": { "type": "string", "format": "date-time" }
+      },
+      "not": {
+        "anyOf": [
+          { "required": ["reasoning"] },
+          { "required": ["rationale"] },
+          { "required": ["chain_of_thought"] },
+          { "required": ["thoughts"] },
+          { "required": ["explanation"] }
+        ]
+      }
+    },
+    "FeedbackArtifact": {
+      "type": "object",
+      "description": "Output of Feedback. Schema forbids snapshot, runtime, vision, and pain.evidence to enforce ACL D3.",
+      "additionalProperties": false,
+      "required": ["decision", "calibrated_priority", "reason_refs", "generated_at"],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": ["continue", "swap", "defer", "drop"]
+        },
+        "calibrated_priority": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "reason_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/EvidenceRef" },
+          "description": "Each ref must point at outcome_history or owner_feedback memory entries (validated at runtime)."
+        },
+        "generated_at": { "type": "string", "format": "date-time" }
+      },
+      "not": {
+        "anyOf": [
+          { "required": ["pain_evidence"] },
+          { "required": ["pain_reasoning"] },
+          { "required": ["snapshot_excerpt"] },
+          { "required": ["runtime"] },
+          { "required": ["vision"] }
+        ]
+      }
+    },
+    "FinalPain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pain_id", "capability_id", "title", "description", "consequence", "scope_paths", "evidence_refs", "confidence", "flags", "feedback_decision"],
+      "properties": {
+        "pain_id": { "type": "string", "minLength": 1 },
+        "capability_id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "consequence": { "type": "string", "minLength": 1 },
+        "scope_paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/EvidenceRef" }
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["standard", "low_confidence", "divergent", "recurring"]
+          }
+        },
+        "feedback_decision": { "type": "string", "enum": ["continue"] }
+      }
+    },
+    "NextRoundDirective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reason"],
+      "properties": {
+        "reason": {
+          "type": "string",
+          "enum": ["swap", "defer", "insufficient_evidence", "divergent_second_pass", "round_budget_exhausted"]
+        },
+        "excluded_capabilities": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "required_evidence_kinds": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["repo", "runtime", "vision", "memory"] },
+          "default": []
+        },
+        "await_event": {
+          "type": "string",
+          "enum": ["new_snapshot", "owner_input", "verification"]
+        }
+      }
+    },
+    "ArbiterDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outcome", "flags", "trace"],
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "enum": ["final_pain", "next_round", "no_actionable"]
+        },
+        "final_pain": { "$ref": "#/$defs/FinalPain" },
+        "next_round_directive": { "$ref": "#/$defs/NextRoundDirective" },
+        "flags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "trace": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^arb\\.[a-z0-9_]+$",
+            "description": "Rule id hit by the deterministic decision tree."
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "outcome": { "const": "final_pain" } } },
+          "then": { "required": ["final_pain"] }
+        },
+        {
+          "if": { "properties": { "outcome": { "const": "next_round" } } },
+          "then": { "required": ["next_round_directive"] }
+        }
+      ]
+    },
+    "VerificationStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "spec", "timeout_s"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["file_diff", "docs_coverage", "build", "test", "playwright", "vision_diff", "acceptance"]
+        },
+        "spec": { "type": "object" },
+        "timeout_s": { "type": "integer", "minimum": 1, "maximum": 86400 }
+      }
+    },
+    "CompiledTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_id", "pain_id", "agent_target", "title", "motivation", "evidence_refs", "scope_paths", "non_goals", "prompt", "acceptance_criteria", "verification_plan"],
+      "properties": {
+        "task_id": { "type": "string", "minLength": 1 },
+        "pain_id": { "type": "string", "minLength": 1 },
+        "agent_target": {
+          "type": "string",
+          "enum": ["claude_code", "cursor", "aider", "generic"]
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "motivation": { "type": "string", "minLength": 1 },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/EvidenceRef" }
+        },
+        "scope_paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "non_goals": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "prompt": { "type": "string", "minLength": 1 },
+        "acceptance_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "verification_plan": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/VerificationStep" }
+        }
+      }
+    },
+    "VerificationResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["improvement_id", "ran_at", "signals", "result"],
+      "properties": {
+        "improvement_id": { "type": "string", "minLength": 1 },
+        "ran_at": { "type": "string", "format": "date-time" },
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "status"],
+            "properties": {
+              "kind": { "type": "string" },
+              "status": {
+                "type": "string",
+                "enum": ["pass", "fail", "skipped", "error"]
+              },
+              "ref": { "$ref": "#/$defs/EvidenceRef" }
+            }
+          }
+        },
+        "result": {
+          "type": "string",
+          "enum": ["healed", "partially_healed", "unchanged", "failed", "invalid"]
+        }
+      }
+    }
+  },
+  "oneOf": [
+    { "$ref": "#/$defs/DesireArtifact" },
+    { "$ref": "#/$defs/PainArtifact" },
+    { "$ref": "#/$defs/FeedbackArtifact" },
+    { "$ref": "#/$defs/ArbiterDecision" },
+    { "$ref": "#/$defs/CompiledTask" },
+    { "$ref": "#/$defs/VerificationResult" }
+  ]
+}

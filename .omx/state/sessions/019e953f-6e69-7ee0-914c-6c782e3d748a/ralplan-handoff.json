@@ -1,0 +1,30 @@
+{
+  "session_id": "019e953f-6e69-7ee0-914c-6c782e3d748a",
+  "mode": "ralplan",
+  "status": "complete",
+  "current_phase": "complete",
+  "updated_at": "2026-06-05T01:15:00Z",
+  "planning_artifacts": {
+    "context": ".omx/context/domain-leadership-skill-roadmap-20260605T090852Z.md",
+    "prd": ".omx/plans/prd-domain-leadership-skill-roadmap-20260605T090852Z.md",
+    "test_spec": ".omx/plans/test-spec-domain-leadership-skill-roadmap-20260605T090852Z.md",
+    "review": ".omx/plans/ralplan-review-domain-leadership-skill-roadmap-20260605T090852Z.md"
+  },
+  "ralplan_architect_review": {
+    "path": ".omx/plans/ralplan-review-domain-leadership-skill-roadmap-20260605T090852Z.md",
+    "verdict": "APPROVE"
+  },
+  "ralplan_critic_review": {
+    "path": ".omx/plans/ralplan-review-domain-leadership-skill-roadmap-20260605T090852Z.md",
+    "verdict": "APPROVE"
+  },
+  "ralplan_consensus_gate": {
+    "complete": true,
+    "order": ["architect", "critic"]
+  },
+  "recommended_followup": {
+    "default": "$ultragoal",
+    "parallel_option": "$team",
+    "fallback": "$ralph"
+  }
+}

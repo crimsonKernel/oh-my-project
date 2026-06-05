@@ -1,0 +1,39 @@
+{
+  "taskStatusById": {
+    "1": "failed",
+    "2": "completed",
+    "3": "pending"
+  },
+  "workerAliveByName": {
+    "worker-1": true,
+    "worker-2": true,
+    "worker-3": true
+  },
+  "workerStateByName": {
+    "worker-1": "blocked",
+    "worker-2": "idle",
+    "worker-3": "unknown"
+  },
+  "workerTurnCountByName": {
+    "worker-1": 0,
+    "worker-2": 1,
+    "worker-3": 0
+  },
+  "workerTaskIdByName": {
+    "worker-1": "",
+    "worker-2": "",
+    "worker-3": ""
+  },
+  "mailboxNotifiedByMessageId": {},
+  "completedEventTaskIds": {
+    "2": true
+  },
+  "integrationByWorker": {},
+  "monitorTimings": {
+    "list_tasks_ms": 1.13,
+    "worker_scan_ms": 165.32,
+    "mailbox_delivery_ms": 0.98,
+    "total_ms": 300.43,
+    "updated_at": "2026-06-04T03:41:58.012Z"
+  }
+}

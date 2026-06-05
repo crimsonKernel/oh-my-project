@@ -1,0 +1,94 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "oh-my-product",
+  "version": "0.1.0",
+  "identifier": "com.oh-my-product.app",
+  "build": {
+    "beforeDevCommand": "npm run ui:dev",
+    "beforeBuildCommand": "npm run ui:build",
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "oh-my-product",
+        "width": 1240,
+        "height": 760,
+        "minWidth": 640,
+        "minHeight": 480,
+        "center": true,
+        "focus": false,
+        "visible": false,
+        "resizable": true
+      },
+      {
+        "label": "project-picker",
+        "title": "Choose Project",
+        "width": 960,
+        "height": 620,
+        "minWidth": 860,
+        "minHeight": 560,
+        "center": true,
+        "focus": true,
+        "visible": true,
+        "resizable": true
+      },
+      {
+        "label": "strategy-picker",
+        "title": "Choose Strategy",
+        "width": 980,
+        "height": 660,
+        "minWidth": 860,
+        "minHeight": 560,
+        "center": true,
+        "focus": false,
+        "visible": false,
+        "resizable": true
+      },
+      {
+        "label": "proposal-review",
+        "title": "Rejected Proposals",
+        "width": 820,
+        "height": 560,
+        "minWidth": 720,
+        "minHeight": 480,
+        "center": true,
+        "focus": false,
+        "visible": false,
+        "resizable": true
+      },
+      {
+        "label": "strategy-details",
+        "title": "Strategy Details",
+        "width": 920,
+        "height": 680,
+        "minWidth": 640,
+        "minHeight": 480,
+        "center": true,
+        "focus": false,
+        "visible": false,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: https://asset.localhost data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/icon.ico"
+    ],
+    "externalBin": [
+      "binaries/ohmyproduct-engine"
+    ]
+  },
+  "plugins": {
+    "shell": {
+      "open": false
+    }
+  }
+}

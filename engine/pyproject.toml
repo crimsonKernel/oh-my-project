@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ohmyproduct"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "sqlmodel",
+    "alembic",
+    "typer",
+    "gitpython",
+    "openai",
+    "litellm>=1.40",
+    "playwright",
+    "structlog",
+    "pydantic-settings",
+    "platformdirs",
+    "keyring",
+]
+
+[project.scripts]
+omp = "ohmyproduct.cli:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0", "pytest-asyncio>=0.21"]

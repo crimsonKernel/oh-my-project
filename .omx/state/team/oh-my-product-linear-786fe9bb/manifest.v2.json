@@ -1,0 +1,100 @@
+{
+  "schema_version": 2,
+  "name": "oh-my-product-linear-786fe9bb",
+  "task": "把 oh-my-product 改进成 Linear 桌面端风格的 AI 项目后台管家。产品不是网页：用户打开项目后，软件静默后台持续分析，并主动推送 当前项目最大问题 + 可直接使用的提示词。\n\nTeam lanes:\n1) Recommendation Inbox/workbench lane: 主窗口默认聚合 current pain + selected strategy + implementation prompt，不让用户翻内部 Desire/Pain/Evidence/Actions 才拿到答案。\n2) Project Console/background lane: 完善项目控制台 ready/blocked/paused/paused 恢复、View Result 路径和 latestLoop 持久化语义。\n3) Verification/cleanup lane: 补最小回归测试，检查 light/dark、无效页面元素、数据持久化和 runId 复用。\n\nConstraints: Tauri desktop multi-window, no new dependencies, keep diffs small, preserve existing behavior and tests, do not treat as web dashboard. Context snapshot: .omx/context/team-linear-recommendation-inbox-20260604T031009Z.md",
+  "leader": {
+    "session_id": "%8",
+    "worker_id": "leader-fixed",
+    "role": "coordinator"
+  },
+  "policy": {
+    "worker_launch_mode": "interactive",
+    "display_mode": "split_pane",
+    "dispatch_mode": "hook_preferred_with_fallback",
+    "dispatch_ack_timeout_ms": 2000
+  },
+  "governance": {
+    "delegation_only": false,
+    "plan_approval_required": false,
+    "nested_teams_allowed": false,
+    "one_team_per_leader_session": true,
+    "cleanup_requires_all_workers_inactive": true
+  },
+  "lifecycle_profile": "default",
+  "permissions_snapshot": {
+    "approval_mode": "unknown",
+    "sandbox_mode": "unknown",
+    "network_access": true
+  },
+  "tmux_session": "0:1",
+  "worker_count": 3,
+  "workers": [
+    {
+      "name": "worker-1",
+      "index": 1,
+      "role": "executor",
+      "assigned_tasks": [
+        "1"
+      ],
+      "pane_id": "%9",
+      "pid": 83188,
+      "worker_cli": "codex",
+      "working_dir": "C:\\Users\\xueyihan\\Desktop\\oh-my-product",
+      "team_state_root": "C:\\Users\\xueyihan\\Desktop\\oh-my-product\\.omx\\state"
+    },
+    {
+      "name": "worker-2",
+      "index": 2,
+      "role": "executor",
+      "assigned_tasks": [
+        "2"
+      ],
+      "pane_id": "%10",
+      "pid": 83188,
+      "worker_cli": "codex",
+      "working_dir": "C:\\Users\\xueyihan\\Desktop\\oh-my-product",
+      "team_state_root": "C:\\Users\\xueyihan\\Desktop\\oh-my-product\\.omx\\state"
+    },
+    {
+      "name": "worker-3",
+      "index": 3,
+      "role": "executor",
+      "assigned_tasks": [
+        "3"
+      ],
+      "pane_id": "%11",
+      "pid": 83188,
+      "worker_cli": "codex",
+      "working_dir": "C:\\Users\\xueyihan\\Desktop\\oh-my-product",
+      "team_state_root": "C:\\Users\\xueyihan\\Desktop\\oh-my-product\\.omx\\state"
+    }
+  ],
+  "next_task_id": 1,
+  "created_at": "2026-06-04T03:13:05.680Z",
+  "leader_cwd": "C:\\Users\\xueyihan\\Desktop\\oh-my-product",
+  "team_state_root": "C:\\Users\\xueyihan\\Desktop\\oh-my-product\\.omx\\state",
+  "workspace_mode": "single",
+  "worktree_mode": {
+    "enabled": false
+  },
+  "leader_pane_id": "%8",
+  "hud_pane_id": "%12",
+  "resize_hook_name": null,
+  "resize_hook_target": null,
+  "next_worker_index": 4,
+  "display_name": "oh-my-product-linear-ai-team-l",
+  "requested_name": "oh-my-product-linear-ai-team-l",
+  "identity_source": "tmux-pane",
+  "team_decomposition": {
+    "decomposition_source": "legacy_text",
+    "fallback_reason": "dag_handoff_not_approved_for_invocation",
+    "worker_count_requested": 3,
+    "worker_count_effective": 3,
+    "worker_count_source": "cli-explicit",
+    "ready_lane_count": 3,
+    "useful_lane_count": 3,
+    "allocation_reasons": {},
+    "node_id_to_task_id": {},
+    "task_hints": {}
+  }
+}

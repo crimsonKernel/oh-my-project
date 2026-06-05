@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "createdAt": "2026-06-05T00:43:11.088Z",
+  "updatedAt": "2026-06-05T00:43:11.088Z",
+  "briefPath": ".omx/ultragoal/brief.md",
+  "goalsPath": ".omx/ultragoal/goals.json",
+  "ledgerPath": ".omx/ultragoal/ledger.jsonl",
+  "codexGoalMode": "aggregate",
+  "goals": [
+    {
+      "id": "G001-add-per-project-runtime-policy-persi",
+      "title": "Add per-project runtime policy persistence without adding dependencies.",
+      "objective": "Add per-project runtime policy persistence without adding dependencies.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-06-05T00:43:11.088Z",
+      "updatedAt": "2026-06-05T00:43:11.088Z"
+    },
+    {
+      "id": "G002-expose-runtime-policy-controls-in-th",
+      "title": "Expose runtime policy controls in the desktop Settings runtime tab.",
+      "objective": "Expose runtime policy controls in the desktop Settings runtime tab.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-06-05T00:43:11.088Z",
+      "updatedAt": "2026-06-05T00:43:11.088Z"
+    },
+    {
+      "id": "G003-wire-at-least-one-policy-into-real-a",
+      "title": "Wire at least one policy into real app behavior: auto-init on project...",
+      "objective": "Wire at least one policy into real app behavior: auto-init on project open.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-06-05T00:43:11.088Z",
+      "updatedAt": "2026-06-05T00:43:11.088Z"
+    },
+    {
+      "id": "G004-keep-defaults-behavior-preserving-fo",
+      "title": "Keep defaults behavior-preserving for existing users.",
+      "objective": "Keep defaults behavior-preserving for existing users.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-06-05T00:43:11.088Z",
+      "updatedAt": "2026-06-05T00:43:11.088Z"
+    },
+    {
+      "id": "G005-add-ipc-contract-tests-and-ui-type-b",
+      "title": "Add IPC contract tests and UI type/build verification.",
+      "objective": "Add IPC contract tests and UI type/build verification.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-06-05T00:43:11.088Z",
+      "updatedAt": "2026-06-05T00:43:11.088Z"
+    },
+    {
+      "id": "G006-do-not-claim-the-full-102-item-roadm",
+      "title": "Do not claim the full 102-item roadmap is complete.",
+      "objective": "Do not claim the full 102-item roadmap is complete.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-06-05T00:43:11.088Z",
+      "updatedAt": "2026-06-05T00:43:11.088Z"
+    },
+    {
+      "id": "G007-do-not-add-a-background-scheduler-da",
+      "title": "Do not add a background scheduler daemon yet.",
+      "objective": "Do not add a background scheduler daemon yet.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-06-05T00:43:11.088Z",
+      "updatedAt": "2026-06-05T00:43:11.088Z"
+    },
+    {
+      "id": "G008-do-not-add-new-dependencies",
+      "title": "Do not add new dependencies.",
+      "objective": "Do not add new dependencies.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-06-05T00:43:11.088Z",
+      "updatedAt": "2026-06-05T00:43:11.088Z"
+    },
+    {
+      "id": "G009-do-not-redesign-unrelated-pages",
+      "title": "Do not redesign unrelated pages.",
+      "objective": "Do not redesign unrelated pages.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-06-05T00:43:11.088Z",
+      "updatedAt": "2026-06-05T00:43:11.088Z"
+    },
+    {
+      "id": "G010-project-settings-can-be-read-and-upd",
+      "title": "Project settings can be read and updated through IPC.",
+      "objective": "Project settings can be read and updated through IPC.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-06-05T00:43:11.088Z",
+      "updatedAt": "2026-06-05T00:43:11.088Z"
+    },
+    {
+      "id": "G011-settings-persist-per-project-and-do",
+      "title": "Settings persist per project and do not leak across projects.",
+      "objective": "Settings persist per project and do not leak across projects.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-06-05T00:43:11.088Z",
+      "updatedAt": "2026-06-05T00:43:11.088Z"
+    },
+    {
+      "id": "G012-selecting-a-project-respects-the-sto",
+      "title": "Selecting a project respects the stored auto-init-on-open policy.",
+      "objective": "Selecting a project respects the stored auto-init-on-open policy.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-06-05T00:43:11.088Z",
+      "updatedAt": "2026-06-05T00:43:11.088Z"
+    },
+    {
+      "id": "G013-the-runtime-settings-ui-is-readable",
+      "title": "The runtime settings UI is readable in English and Chinese.",
+      "objective": "The runtime settings UI is readable in English and Chinese.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-06-05T00:43:11.088Z",
+      "updatedAt": "2026-06-05T00:43:11.088Z"
+    },
+    {
+      "id": "G014-regression-tests-cover-defaults-roun",
+      "title": "Regression tests cover defaults, roundtrip persistence, and project i...",
+      "objective": "Regression tests cover defaults, roundtrip persistence, and project isolation.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-06-05T00:43:11.088Z",
+      "updatedAt": "2026-06-05T00:43:11.088Z"
+    }
+  ],
+  "codexObjective": "Complete the durable ultragoal plan in .omx/ultragoal/goals.json, including later accepted/appended stories, under the original brief constraints; use .omx/ultragoal/ledger.jsonl as the audit trail."
+}

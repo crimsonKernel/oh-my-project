@@ -1,0 +1,370 @@
+[
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "doc": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 844,
+      "clientHeight": 844
+    },
+    "body": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 844,
+      "clientHeight": 844
+    },
+    "rootWide": false,
+    "rootLong": false,
+    "boxes": [
+      {
+        "selector": ".desktop-app",
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowX": "hidden",
+        "overflowY": "hidden"
+      },
+      {
+        "selector": ".product-workspace",
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowX": "hidden",
+        "overflowY": "auto"
+      },
+      {
+        "selector": ".desktop-topbar",
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowX": "hidden",
+        "overflowY": "hidden"
+      },
+      {
+        "selector": ".desktop-main-scroll",
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowX": "hidden",
+        "overflowY": "hidden"
+      },
+      {
+        "selector": ".desktop-document",
+        "left": 5,
+        "right": 385,
+        "width": 379,
+        "scrollWidth": 377,
+        "clientWidth": 377,
+        "overflowX": "hidden",
+        "overflowY": "hidden"
+      },
+      {
+        "selector": ".desktop-plain-help",
+        "left": 17,
+        "right": 373,
+        "width": 355,
+        "scrollWidth": 353,
+        "clientWidth": 353,
+        "overflowX": "hidden",
+        "overflowY": "hidden"
+      },
+      {
+        "selector": ".desktop-action-row",
+        "left": 17,
+        "right": 373,
+        "width": 355,
+        "scrollWidth": 355,
+        "clientWidth": 355,
+        "overflowX": "hidden",
+        "overflowY": "hidden"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "width": 640,
+      "height": 480
+    },
+    "doc": {
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "scrollHeight": 480,
+      "clientHeight": 480
+    },
+    "body": {
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "scrollHeight": 480,
+      "clientHeight": 480
+    },
+    "rootWide": false,
+    "rootLong": false,
+    "boxes": [
+      {
+        "selector": ".desktop-app",
+        "left": 0,
+        "right": 640,
+        "width": 640,
+        "scrollWidth": 640,
+        "clientWidth": 640,
+        "overflowX": "hidden",
+        "overflowY": "hidden"
+      },
+      {
+        "selector": ".product-workspace",
+        "left": 0,
+        "right": 640,
+        "width": 640,
+        "scrollWidth": 640,
+        "clientWidth": 640,
+        "overflowX": "hidden",
+        "overflowY": "auto"
+      },
+      {
+        "selector": ".desktop-topbar",
+        "left": 0,
+        "right": 640,
+        "width": 640,
+        "scrollWidth": 640,
+        "clientWidth": 640,
+        "overflowX": "visible",
+        "overflowY": "visible"
+      },
+      {
+        "selector": ".desktop-main-scroll",
+        "left": 0,
+        "right": 640,
+        "width": 640,
+        "scrollWidth": 640,
+        "clientWidth": 640,
+        "overflowX": "hidden",
+        "overflowY": "hidden"
+      },
+      {
+        "selector": ".desktop-document",
+        "left": 9,
+        "right": 631,
+        "width": 622,
+        "scrollWidth": 620,
+        "clientWidth": 620,
+        "overflowX": "visible",
+        "overflowY": "visible"
+      },
+      {
+        "selector": ".desktop-plain-help",
+        "left": 23,
+        "right": 617,
+        "width": 593,
+        "scrollWidth": 591,
+        "clientWidth": 591,
+        "overflowX": "auto",
+        "overflowY": "auto"
+      },
+      {
+        "selector": ".desktop-action-row",
+        "left": 23,
+        "right": 617,
+        "width": 593,
+        "scrollWidth": 593,
+        "clientWidth": 593,
+        "overflowX": "visible",
+        "overflowY": "visible"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "width": 860,
+      "height": 640
+    },
+    "doc": {
+      "scrollWidth": 860,
+      "clientWidth": 860,
+      "scrollHeight": 640,
+      "clientHeight": 640
+    },
+    "body": {
+      "scrollWidth": 860,
+      "clientWidth": 860,
+      "scrollHeight": 640,
+      "clientHeight": 640
+    },
+    "rootWide": false,
+    "rootLong": false,
+    "boxes": [
+      {
+        "selector": ".desktop-app",
+        "left": 0,
+        "right": 860,
+        "width": 860,
+        "scrollWidth": 860,
+        "clientWidth": 860,
+        "overflowX": "hidden",
+        "overflowY": "hidden"
+      },
+      {
+        "selector": ".product-workspace",
+        "left": 0,
+        "right": 860,
+        "width": 860,
+        "scrollWidth": 860,
+        "clientWidth": 860,
+        "overflowX": "hidden",
+        "overflowY": "auto"
+      },
+      {
+        "selector": ".desktop-topbar",
+        "left": 0,
+        "right": 860,
+        "width": 860,
+        "scrollWidth": 860,
+        "clientWidth": 860,
+        "overflowX": "visible",
+        "overflowY": "visible"
+      },
+      {
+        "selector": ".desktop-main-scroll",
+        "left": 0,
+        "right": 860,
+        "width": 860,
+        "scrollWidth": 860,
+        "clientWidth": 860,
+        "overflowX": "hidden",
+        "overflowY": "hidden"
+      },
+      {
+        "selector": ".desktop-document",
+        "left": 9,
+        "right": 851,
+        "width": 842,
+        "scrollWidth": 840,
+        "clientWidth": 840,
+        "overflowX": "auto",
+        "overflowY": "auto"
+      },
+      {
+        "selector": ".desktop-plain-help",
+        "left": 23,
+        "right": 837,
+        "width": 813,
+        "scrollWidth": 811,
+        "clientWidth": 811,
+        "overflowX": "visible",
+        "overflowY": "visible"
+      },
+      {
+        "selector": ".desktop-action-row",
+        "left": 23,
+        "right": 837,
+        "width": 813,
+        "scrollWidth": 813,
+        "clientWidth": 813,
+        "overflowX": "visible",
+        "overflowY": "visible"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "doc": {
+      "scrollWidth": 1366,
+      "clientWidth": 1366,
+      "scrollHeight": 768,
+      "clientHeight": 768
+    },
+    "body": {
+      "scrollWidth": 1366,
+      "clientWidth": 1366,
+      "scrollHeight": 768,
+      "clientHeight": 768
+    },
+    "rootWide": false,
+    "rootLong": false,
+    "boxes": [
+      {
+        "selector": ".desktop-app",
+        "left": 0,
+        "right": 1366,
+        "width": 1366,
+        "scrollWidth": 1366,
+        "clientWidth": 1366,
+        "overflowX": "hidden",
+        "overflowY": "hidden"
+      },
+      {
+        "selector": ".product-workspace",
+        "left": 232,
+        "right": 1366,
+        "width": 1134,
+        "scrollWidth": 1134,
+        "clientWidth": 1134,
+        "overflowX": "hidden",
+        "overflowY": "auto"
+      },
+      {
+        "selector": ".desktop-topbar",
+        "left": 232,
+        "right": 1366,
+        "width": 1134,
+        "scrollWidth": 1134,
+        "clientWidth": 1134,
+        "overflowX": "visible",
+        "overflowY": "visible"
+      },
+      {
+        "selector": ".desktop-main-scroll",
+        "left": 232,
+        "right": 1366,
+        "width": 1134,
+        "scrollWidth": 1134,
+        "clientWidth": 1134,
+        "overflowX": "hidden",
+        "overflowY": "hidden"
+      },
+      {
+        "selector": ".desktop-document",
+        "left": 246,
+        "right": 1352,
+        "width": 1107,
+        "scrollWidth": 1105,
+        "clientWidth": 1105,
+        "overflowX": "auto",
+        "overflowY": "auto"
+      },
+      {
+        "selector": ".desktop-plain-help",
+        "left": 260,
+        "right": 1338,
+        "width": 1078,
+        "scrollWidth": 1076,
+        "clientWidth": 1076,
+        "overflowX": "visible",
+        "overflowY": "visible"
+      },
+      {
+        "selector": ".desktop-action-row",
+        "left": 260,
+        "right": 1338,
+        "width": 1078,
+        "scrollWidth": 1078,
+        "clientWidth": 1078,
+        "overflowX": "visible",
+        "overflowY": "visible"
+      }
+    ]
+  }
+]

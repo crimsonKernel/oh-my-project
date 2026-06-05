@@ -1,0 +1,30 @@
+# oh-my-product generated and local runtime artifacts
+
+# Frontend build output (ui/vite.config.ts -> ../dist)
+/dist/
+
+# Local visual/test outputs
+/output/
+/test-results/
+
+# OMX local runtime logs and pid files at repo root
+/.omx-*.log
+/.omx-*.pid
+
+# Python engine generated artifacts
+/engine/.pytest_cache/
+/engine/build/
+/engine/*.log
+/engine/**/__pycache__/
+/engine/**/*.py[cod]
+
+# Rust/Tauri build output
+/src-tauri/target/
+
+# Node dependencies
+/node_modules/
+
+# Local environment secrets
+/.env
+/.env.*
+!/.env.example

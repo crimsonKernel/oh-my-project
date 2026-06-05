@@ -1,0 +1,10 @@
+{
+  "last_notified_at_ms": 1780544446950,
+  "last_notified_at": "2026-06-04T03:40:46.950Z",
+  "team": "oh-my-product-linear-786fe9bb",
+  "worker": "worker-2",
+  "source_type": "worker_stop",
+  "delivery": "sent",
+  "leader_pane_id": "%8",
+  "tmux_target": "%10"
+}
