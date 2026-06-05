@@ -1,5 +1,0 @@
-Cleanup plan (Ralph changed files only):
-1. ui/src/index.css: keep the final compact-desktop override, but make it explicit and bounded: 640x480 is compact desktop; <620px is true narrow. Do not rewrite legacy CSS layers because that is broad/high-risk existing debt.
-2. ui/src/index.css: add missing compact overflow guards for cards/forms/modals only if needed; avoid fake data and avoid structural long-page scrolling.
-3. src-tauri/tauri.conf.json: keep default 1240x760 and min 640x480; only formatting/newline cleanup if necessary.
-4. Re-run TypeScript, Vite build, cargo check, tauri debug no-bundle build, and screenshot 1240x760/860x640/640x480/760x500.

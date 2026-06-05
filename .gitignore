@@ -10,6 +10,9 @@
 # OMX local runtime logs and pid files at repo root
 /.omx-*.log
 /.omx-*.pid
+/.omx/
+/.omc/
+/.neuralmemory/
 
 # Python engine generated artifacts
 /engine/.pytest_cache/
@@ -23,6 +26,23 @@
 
 # Node dependencies
 /node_modules/
+
+# Local agent / desktop verification artifacts
+/.claude/settings.local.json
+/.codex/config.toml
+/.codex/*.ps1
+/.codex/window-captures/
+/.codex/choose-project-*.png
+/.codex/desktop-*.png
+/.codex/oh-my-product-error-dialog.png
+/.codex/skills/**/__pycache__/
+
+# Root-level local logs / temp captures
+/output-*.log
+/OK
+/4c19777ff851903a1cda26e8be582af9.png
+/e15e0f04-6e4f-457a-9409-4ec50d3c44e4.png
+/e84844a36653b0988616abc164ea66ff.png
 
 # Local environment secrets
 /.env

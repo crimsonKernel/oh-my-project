@@ -1,6 +1,0 @@
-1780567412999
-9d9f786346c22c4b
-omx-sparkshell-cache-v2
-lines=10
-stdout_lines=10
-stderr_lines=0

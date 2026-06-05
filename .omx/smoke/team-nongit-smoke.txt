@@ -1,1 +1,0 @@
-SUCCESS: OMX team non-git smoke passed
