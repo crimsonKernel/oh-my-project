@@ -2,297 +2,352 @@
 
 ## Product Goal
 
-`oh-my-product` is a product self-improvement system.
+`oh-my-product` is a **roadmap agent**.
 
-It reads the codebase, observes the running UI, remembers historical product state, identifies the most important product pain, and compiles that pain into an executable task for a third-party code agent.
+It reads the codebase, observes the running product, understands product goals and historical context, and keeps producing one answer:
 
-The product is not a generic project manager, code review tool, or autonomous coding agent. Its role is to decide what the product itself needs next.
+> **What is the single roadmap item most worth advancing next?**
+
+That roadmap item may be:
+
+- a new feature direction
+- a critical capability completion
+- a severe issue that must be repaired first
+- a structural reshape required for the next stage of growth
+
+The product is not a generic PM system, not a bug-only tool, and not an autonomous coding agent.
+Its role is to make the **next roadmap judgment**.
 
 Core loop:
 
 ```text
-Observe -> Analyze -> Compile -> Execute/Review -> Verify -> Remember
+Observe -> Analyze -> Rank -> Compile -> Review/Dispatch -> Verify -> Remember
 ```
+
+---
+
+## 0. Unified Object: Roadmap Item
+
+The external product should revolve around a unified `RoadmapItem`.
+
+Recommended categories:
+
+- `expand` — new feature expansion
+- `complete` — critical capability completion
+- `repair` — severe issue repair
+- `reshape` — structural or experience rework
+
+The goal is not to split “new feature” and “fix”. The goal is to answer:
+
+> **Which roadmap item is most worth doing now?**
+
+---
 
 ## 1. Project Ingestion
 
-Goal: build a reliable snapshot of the current project.
+Goal: build a reliable snapshot of the current product and repository.
 
 Inputs:
-- GitHub repository or local project directory
-- README, docs, configuration files, package scripts
-- File structure and important source files
-- Recent commit diff
-- User-provided product goal
-- Historical memory and owner feedback
+
+- local project directory or GitHub repository
+- README / docs / config / scripts
+- source tree and key files
+- recent commit diff
+- user-provided product goal
+- historical memory and owner feedback
 
 Responsibilities:
-- Build a structured project snapshot.
-- Summarize important files instead of sending the whole repository to the model.
-- Support incremental scanning after the first full scan.
-- Preserve source references for later evidence.
+
+- build a structured project snapshot
+- summarize important files instead of sending entire repositories to models
+- support incremental scan after the first full scan
+- preserve source references for later evidence
 
 Output:
-- Current project snapshot
-- File tree summary
-- Key file summaries
-- Recent change summary
 
-## 2. Runtime And Vision Observation
+- product snapshot
+- file tree summary
+- key file summaries
+- recent change summary
 
-Goal: let the system understand the product as a user sees it, not only as code.
+---
+
+## 2. Runtime and Vision Observation
+
+Goal: understand the product as an operator and end user would experience it.
 
 Inputs:
-- Running local app or deployed URL
-- Core routes or user flows
-- Desktop and mobile screenshots
-- DOM and accessibility information
-- Console and network errors
+
+- local running app or deployed URL
+- key routes / flows / windows
+- screenshots
+- DOM / accessibility information
+- console and network signals
 
 Responsibilities:
-- Launch or visit the product when possible.
-- Capture screenshots with Playwright.
-- Collect basic runtime signals.
-- Use OpenAI api（read “lite llm” in github） to inspect UI quality and product clarity.
 
-Vision checks:
-- Whether the first screen communicates the product value.
-- Whether the primary action is clear.
-- Whether the core path is visible and usable.
-- Whether there are placeholders, dead buttons, empty states, or broken flows.
-- Whether mobile layout is usable.
-- Whether UI behavior matches the stated product goal.
+- visit or launch the product when possible
+- capture screenshots and runtime signals
+- judge clarity, flow completeness, and blocking defects
+- detect severe issues that should compete with roadmap expansions
 
 Output:
+
 - UI observation summary
-- Screenshot evidence
-- Runtime issues
-- User-experience findings
+- runtime evidence
+- severe usability blockers
+- product clarity findings
 
-## 3. Neural Memory
+---
 
-Goal: keep long-term product memory so the system does not restart from zero every run.
+## 3. Product Memory
 
-Neural Memory stores:
-- Product identity and goal
-- Project structure summary
-- Core user paths
-- Historical pains
-- Historical improvement requests
-- Owner feedback
-- Code agent execution results
-- Verification results
-- Recurring product patterns
+Goal: preserve long-term product context so roadmap judgment does not restart from zero.
+
+Memory stores:
+
+- product identity and goal
+- project structure summary
+- core user paths
+- historical recommendations
+- accepted / rejected / ignored roadmap items
+- owner feedback
+- verification outcomes
+- recurring patterns
 
 Responsibilities:
-- Build memory from the first full scan.
-- Update memory from diffs and verification results.
-- Track whether pains are open, healed, ignored, recurring, or invalid.
-- Allow owner correction when the system misunderstands the product.
-- Keep all important conclusions traceable to evidence.
+
+- build memory from the initial scan
+- update memory after diffs, owner feedback, and verification
+- track whether a recommendation was adopted, deferred, superseded, invalidated, or completed
+- support correction when the system misunderstands the product
 
 Output:
-- Current long-term product state
-- Historical context for agent reasoning
-- Feedback context for the next loop
 
-## 4. Agent Reasoning Loop
+- current long-term product state
+- historical planning context
+- evidence for future ranking decisions
 
-Goal: use three tightly connected agents to form one reliable improvement request.
+---
 
-The agents should not behave as independent report writers. They operate as a repeated control loop over shared project state.
+## 4. Roadmap Reasoning Loop
+
+Goal: use structured reasoning to produce one trustworthy roadmap recommendation.
+
+The system should not act like a generic report generator.
+It should act like a product planning loop over shared product state.
 
 ### Desire Agent
 
-Role: determine what the product is trying to become.
-
-Inputs:
-- Project snapshot
-- User-provided product goal
-- Neural Memory
-- UI observation
+Role: infer what the product is trying to become.
 
 Responsibilities:
-- Infer the desired product state.
-- Identify target users and core product paths.
-- Detect missing capabilities required for that desired state.
-- Propose candidate improvement directions.
+
+- interpret product goal
+- infer target users and core use cases
+- identify missing capabilities
+- generate candidate evolution directions
 
 Output:
-- Product goal interpretation
-- Missing capabilities
-- Candidate improvement needs
 
-### Pain Agent
+- product goal interpretation
+- missing capabilities
+- candidate roadmap directions
+- aspirational directions
 
-Role: determine what currently blocks the product from becoming that desired state.
+### Priority / Problem Validation Agent
 
-Inputs:
-- Desire Agent output
-- Repository evidence
-- Runtime evidence
-- Vision evidence
-- Historical pain records
+Role: validate candidate directions against current evidence.
 
 Responsibilities:
-- Validate whether candidate needs are real.
-- Identify the current highest-impact product pain.
-- Explain the dissatisfaction clearly.
-- Provide trustworthy evidence.
-- Describe the real consequence of leaving the pain unresolved.
+
+- test whether a candidate is real and worth doing now
+- compare growth opportunities against blocking defects
+- determine whether the candidate is:
+  - expansion
+  - completion
+  - repair
+  - reshape
+- estimate consequence of inaction
 
 Output:
-- Current primary pain
-- Evidence and confidence
-- Consequence
-- Priority judgment
+
+- validated roadmap candidates
+- evidence and confidence
+- consequence
+- type classification
 
 ### Feedback Agent
 
-Role: calibrate the loop using history, owner feedback, and verification results.
-
-Inputs:
-- Pain Agent output
-- Previous improvement requests
-- Owner responses
-- Commit diff
-- Verification results
+Role: calibrate recommendations using history and owner response.
 
 Responsibilities:
-- Check whether previous pains were healed, partially healed, unchanged, or invalid.
-- Prevent repeated low-value suggestions.
-- Correct Desire or Pain when historical evidence contradicts them.
-- Decide whether the current pain should be compiled into a task.
+
+- check whether similar recommendations were already handled
+- prevent repetitive low-value suggestions
+- adjust priority based on historical outcomes
+- decide whether the current item is ready to compile
 
 Output:
-- Loop decision
-- Historical calibration
-- Readiness for task compilation
+
+- loop decision
+- historical calibration
+- readiness for compilation
 
 Loop pattern:
 
 ```text
 Desire proposes
-Pain validates
+Validation narrows
 Feedback calibrates
-Repeat until one high-confidence improvement remains
+Arbiter ranks
+One roadmap item survives
 ```
 
-## 5. Task Compiler
+---
 
-Goal: convert the validated product pain into a task that a code agent can execute.
+## 5. Ranking and Arbitration
+
+Goal: choose the single best next roadmap item.
+
+The arbiter should compare candidates across types, not just within one type.
+
+Examples:
+
+- a new collaboration feature
+- a missing onboarding capability
+- a broken strategy flow blocking core value
+- a structural UI refactor required for future evolution
+
+The winning item should be the one that best improves the product’s next stage, not simply the noisiest defect.
+
+Output:
+
+- one next roadmap item
+- confidence
+- item type
+- rationale summary
+- competing candidates
+
+---
+
+## 6. Task Compiler
+
+Goal: convert the chosen roadmap item into an actionable proposal.
 
 Inputs:
-- Final selected pain
-- Evidence
-- Project context
-- Owner constraints
-- Target code agent type
+
+- selected roadmap item
+- evidence
+- project context
+- owner constraints
+- target code-agent or execution target
 
 Responsibilities:
-- Generate a clear task title.
-- Explain why this change matters now.
-- Include the evidence that supports the task.
-- Define the expected modification scope.
-- Define non-goals to prevent unrelated changes.
-- Write a prompt suitable for a third-party code agent.
-- Provide acceptance criteria and a verification plan.
+
+- generate a clear title
+- explain why this item matters now
+- define expected scope
+- define non-goals
+- produce an executable prompt / brief
+- provide acceptance criteria and verification plan
 
 Output:
-- Code agent prompt
-- Task context
-- Modification scope
-- Non-goals
-- Acceptance criteria
-- Verification plan
 
-The task must be executable, reviewable, and verifiable.
+- roadmap proposal
+- implementation brief
+- scope
+- non-goals
+- acceptance criteria
+- verification plan
 
-## 6. Execution Adapter
+---
 
-Goal: connect the compiled task to humans or external code agents.
+## 7. Execution Adapter
+
+Goal: connect the roadmap proposal to humans or external execution tools.
 
 Initial mode:
-- Generate task only.
-- Let the owner approve, edit, or dispatch it.
+
+- proposal generation only
+- owner reviews, edits, and dispatches
 
 Later modes:
-- Create GitHub issue
-- Generate PR description
-- Send email
-- Invoke code agent CLI
-- Create branch
-- Listen for PR or commit results
+
+- create GitHub issue
+- create implementation brief / PR draft
+- invoke external coding agent
+- create branch
+- follow external execution status
 
 Responsibilities:
-- Keep human approval available by default.
-- Record all external actions in an audit log.
-- Respect permission boundaries.
-- Avoid uncontrolled autonomous code changes.
 
-Output:
-- Approved task
-- Dispatched task
-- External execution status
+- keep human approval by default
+- record all external actions
+- avoid uncontrolled autonomous execution
 
-## 7. Verification Runner
+---
 
-Goal: decide whether the product pain was actually improved.
+## 8. Verification Runner
+
+Goal: decide whether the chosen roadmap item actually moved the product forward.
 
 Verification signals:
-- Relevant files were added or changed.
-- Documentation now covers the missing path.
-- Build, test, or lint commands pass when available.
-- Playwright can reach the target page or flow.
-- New screenshots show the UI problem has improved.
-- OpenAI vision analysis confirms the visual issue is reduced.
-- Acceptance criteria are satisfied.
+
+- relevant files changed
+- missing flow / capability now exists
+- build / test / lint pass when available
+- product flow is reachable
+- screenshots show visible improvement
+- acceptance criteria are satisfied
 
 Responsibilities:
-- Re-run relevant checks after changes.
-- Compare current state with previous pain evidence.
-- Mark the pain as healed, partially healed, unchanged, failed, or invalid.
-- Feed the result back into Neural Memory.
 
-Output:
-- Verification result
-- Healing status
-- Updated memory signal
+- re-run relevant checks
+- compare before and after product state
+- mark the roadmap item as:
+  - completed
+  - partially completed
+  - unchanged
+  - failed
+  - invalid
+- feed result back into memory
 
-## 8. Owner Interface
+---
 
-Goal: make the product's self-improvement request clear and actionable.
+## 9. Owner Interface
 
-Surfaces:
-- Cross-platform desktop app
-- Email
-- GitHub issue
-- PR task
+Goal: make the next roadmap decision clear, calm, and actionable.
 
-Core display:
-- Current primary need
-- Why it matters now
-- Evidence
-- Consequence
-- Code agent task
-- Acceptance criteria
-- Verification plan
-- Historical feedback
+Core display should revolve around:
+
+- next roadmap item
+- why now
+- evidence
+- item type
+- expected product impact
+- proposal / prompt
+- acceptance criteria
+- verification status
+- history
 
 Owner actions:
-- Approve
-- Edit
-- Dispatch
-- Mark fixed
-- Ignore
-- Snooze
-- Correct misunderstanding
 
-## 9. Local-First Desktop Technical Stack
+- approve
+- edit
+- dispatch
+- defer
+- ignore
+- mark done
+- correct misunderstanding
 
-The product should be built as a local-first desktop tool, not as a web app wrapped in a desktop shell.
+The interface should feel like a **local product planning console**, not a generic dashboard.
 
-The key architecture decision is to separate the product engine from the interface:
+---
+
+## 10. Local-First Desktop Technical Stack
+
+Architecture:
 
 ```text
 Local Product Engine
@@ -301,94 +356,39 @@ Local Product Engine
   -> TUI
 ```
 
-The engine should own repository ingestion, Neural Memory, agent reasoning, task compilation, verification, and local persistence. The UI should only present, approve, edit, and dispatch results.
-
 Chosen stack:
+
 - Tauri desktop shell
-- Python local engine for AI, Playwright, repository analysis, and OpenAI calls
-- SQLite for local Neural Memory
-- Optional CLI and TUI built on the same engine
+- Python local engine
+- SQLite local persistence
+- React + TypeScript renderer
 
 Why this stack:
-- Tauri gives a lighter and more desktop-native shell than Electron.
-- Python is strong for OpenAI integration, Playwright automation, file analysis, and fast product iteration.
-- SQLite keeps the product local-first and easy to inspect.
-- A shared local engine makes it possible to offer desktop, CLI, and TUI without rewriting the core.
 
-Desktop shell:
-- Tauri for cross-platform packaging, filesystem permissions, notifications, tray behavior, and native windowing
-- React + TypeScript renderer for the interface
-- Vite for the frontend build pipeline
-- Clean IPC boundary between the desktop UI and the local engine
+- Tauri is lighter and more desktop-native than Electron
+- Python is strong for model orchestration, Playwright, file analysis, and iteration speed
+- SQLite keeps the product local-first and inspectable
+- a shared engine allows desktop + CLI + future TUI without duplicating logic
 
-Local engine:
-- Python package responsible for project ingestion, Neural Memory, Desire/Pain/Feedback loop, task compilation, and verification
-- Runs as a local sidecar process or command invoked by the Tauri shell
-- Exposes a small local command/API surface for the desktop UI and CLI
-- Owns all model calls, screenshots, repository indexing, and validation logic
+---
 
-Python engine libraries:
-- OpenAI Python SDK for model and vision calls
-- Playwright Python for UI observation and screenshots
-- GitPython for local repository inspection
-- Typer for CLI commands
-- Pydantic for typed internal contracts
-- SQLModel or SQLAlchemy for SQLite persistence
+## 11. Implementation Order
 
-CLI/TUI path:
-- CLI should use the same local engine for commands such as awaken, scan, compile, verify, and history
-- TUI can be added later for terminal-first users who want a local product console
-- The desktop app should not contain logic that the CLI cannot reuse
-
-Interface direction:
-- Keep the desktop interface simple, calm, and product-focused.
-- Prioritize a clear current need, evidence, task prompt, and verification status.
-- Avoid a heavy dashboard full of charts.
-- Make the app feel like a local product console for the codebase.
-
-Repository access:
-- Local directory picker for local repositories
-- GitHub OAuth or personal access token for remote repositories
-- GitHub REST API or GraphQL API for issue, PR, and commit integration
-
-Browser automation:
-- Playwright
-
-AI:
-- OpenAI Responses API
-- OpenAI vision-capable model for UI screenshot understanding
-
-Email:
-- Local email draft generation first
-- Optional SMTP, Resend, or provider integration later
-
-Notifications:
-- Native desktop notifications
-- Optional email or GitHub issue delivery
-
-Packaging:
-- Tauri bundler for Windows, macOS, and Linux
-- Signed installers for Windows and macOS when preparing public release
-
-Future hardening:
-- Container or sandboxed subprocess for risky build, test, and code-agent execution
-- Permission model for local command execution
-- Per-project policy file for allowed commands and blocked paths
-
-## 10. Implementation Order
-
-1. Desktop shell and local project workspace
+1. Desktop shell and local workspace
 2. Project ingestion
-3. Neural Memory
-4. Desire / Pain / Feedback reasoning loop
+3. Product memory
+4. Roadmap reasoning loop
 5. Runtime and vision observation
-6. Task Compiler
-7. Owner interface
-8. Verification Runner
-9. Execution Adapter
+6. Ranking / arbiter model
+7. Task compiler
+8. Owner interface
+9. Verification runner
+10. Execution adapter
+
+---
 
 ## Technical North Star
 
-`oh-my-product` should become the product nervous system.
+`oh-my-product` should become the product’s **roadmap intelligence layer**.
 
-It observes the codebase and UI, remembers product history, reasons through Desire, Pain, and Feedback, compiles the strongest validated pain into a code-agent task, verifies whether the task healed the product, and updates memory for the next loop.
+It should observe the codebase and UI, understand the product’s current stage, compare opportunities and critical blockers in one ranking system, recommend the strongest next roadmap item, compile it into an executable proposal, verify the result, and remember the outcome for the next cycle.

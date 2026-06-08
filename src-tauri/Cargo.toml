@@ -2,6 +2,7 @@
 name = "oh-my-product"
 version = "0.1.0"
 edition = "2021"
+license = "Apache-2.0"
 
 [lib]
 name = "oh_my_product_lib"
